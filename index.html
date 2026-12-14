@@ -1,1 +1,2928 @@
-# my-space-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحتي الخاصة - Space Camp & To-Do</title>
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية أنيقة تشمل خط الرقعة Aref Ruqaa وخط Cairo للتنظيم -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-space-dark: #050816;
+            --bg-space-mid: #0b122b;
+            --sidebar-brown: #1b1411;
+            --sidebar-brown-hover: #2a201b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 20% 20%, #111c44 0%, #070b1e 48%, #03050f 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-ruqaa {
+            font-family: 'Aref Ruqaa', serif;
+        }
+
+        /* خلفية النجوم الهادئة */
+        .stars-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.85), transparent),
+                radial-gradient(1px 1px at 28% 72%, rgba(186,230,253,0.7), transparent),
+                radial-gradient(2px 2px at 45% 32%, rgba(255,255,255,0.9), transparent),
+                radial-gradient(1px 1px at 63% 14%, rgba(255,255,255,0.65), transparent),
+                radial-gradient(1.5px 1.5px at 78% 54%, rgba(167,243,208,0.75), transparent),
+                radial-gradient(1px 1px at 88% 25%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1.5px 1.5px at 92% 82%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 18% 90%, rgba(253,230,138,0.7), transparent);
+        }
+
+        /* طبقة شخبطة إلكترونيات وتروس ونجوم هادئة للتركيز */
+        .doodle-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            transition: opacity 0.3s ease;
+        }
+
+        .doodle-layer.doodle-vivid {
+            opacity: 0.36;
+        }
+
+        .doodle-layer.doodle-off {
+            opacity: 0;
+        }
+
+        /* الشريط الجانبي البني المسود الغامق القابل للفتح والطي على كل الشاشات */
+        .sidebar-brown {
+            background-color: #1b1411;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 6px 0 28px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+        }
+
+        .sidebar-brown.collapsed {
+            transform: translateX(100%);
+            width: 0;
+            padding-left: 0;
+            padding-right: 0;
+            border-left: none;
+            overflow: hidden;
+        }
+
+        .nav-item-btn {
+            transition: all 0.2s ease;
+        }
+
+        .nav-item-btn:hover {
+            background-color: #2a201b;
+            transform: translateX(-3px);
+        }
+
+        .nav-item-btn.active {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.14));
+            border-right: 3px solid #34d399;
+            color: #ffffff;
+        }
+
+        /* صندوق العد التنازلي للامتحان بأرقام كبيرة بلون أزرق يميل للسواد */
+        .exam-midnight-box {
+            background: linear-gradient(160deg, #060d1f 0%, #040814 55%, #02050d 100%);
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.12), 0 10px 24px rgba(1, 4, 12, 0.75);
+        }
+
+        .exam-midnight-num {
+            color: #173d7a;
+            text-shadow:
+                0 0 12px rgba(29, 78, 216, 0.45),
+                0 1px 0 rgba(96, 165, 250, 0.25);
+        }
+
+        /* البطاقات الخضراء اللامعة للأذكار والصلوات */
+        .emerald-glow-card {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.65) 0%, rgba(4, 47, 46, 0.78) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .emerald-glow-card:hover {
+            border-color: rgba(110, 231, 183, 0.65);
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.28);
+        }
+
+        .emerald-glow-card.completed-card {
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.45) 0%, rgba(16, 185, 129, 0.22) 100%);
+            border-color: #34d399;
+        }
+
+        /* ألوان المواد الأربع للكامب الدراسي */
+        .subject-arabic {
+            border-color: rgba(251, 191, 36, 0.45);
+            background: linear-gradient(160deg, rgba(120, 53, 15, 0.32), rgba(15, 23, 42, 0.78));
+        }
+
+        .subject-english {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(160deg, rgba(12, 74, 110, 0.35), rgba(15, 23, 42, 0.78));
+        }
+
+        .subject-physics {
+            border-color: rgba(168, 85, 247, 0.45);
+            background: linear-gradient(160deg, rgba(88, 28, 135, 0.35), rgba(15, 23, 42, 0.78));
+        }
+
+        .subject-history {
+            border-color: rgba(244, 63, 94, 0.45);
+            background: linear-gradient(160deg, rgba(136, 19, 55, 0.35), rgba(15, 23, 42, 0.78));
+        }
+
+        /* دوائر قنوات يوتيوب */
+        .yt-circle {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .yt-circle:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 12px 26px rgba(239, 68, 68, 0.32);
+        }
+
+        /* خلايا السجل المضيئة: أخضر وأحمر */
+        .ledger-green {
+            background: radial-gradient(circle at 30% 30%, #4ade80, #16a34a 70%, #14532d 100%);
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(187, 247, 208, 0.7);
+            color: #052e16;
+        }
+
+        .ledger-red {
+            background: radial-gradient(circle at 30% 30%, #f87171, #dc2626 70%, #7f1d1d 100%);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.62), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(254, 202, 202, 0.6);
+            color: #fef2f2;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+    </style>
+</head>
+<body class="selection:bg-emerald-500/30 selection:text-emerald-200">
+    <!-- طبقة النجوم -->
+    <div class="stars-layer"></div>
+
+    <!-- طبقة إلكترونيات وتروس ونجوم هادئة -->
+    <svg id="creativeDoodleBg" class="doodle-layer" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+        <defs>
+            <pattern id="studyDoodlePattern" width="300" height="300" patternUnits="userSpaceOnUse">
+                <!-- ترس ميكانيكي دقيق وهادئ -->
+                <g transform="translate(56, 54)" fill="none" stroke="#38bdf8" stroke-width="1.35">
+                    <circle cx="0" cy="0" r="13"/>
+                    <circle cx="0" cy="0" r="5" stroke="#94a3b8" stroke-width="1.1"/>
+                    <line x1="0" y1="-17" x2="0" y2="-13" stroke-linecap="round"/>
+                    <line x1="0" y1="13" x2="0" y2="17" stroke-linecap="round"/>
+                    <line x1="-17" y1="0" x2="-13" y2="0" stroke-linecap="round"/>
+                    <line x1="13" y1="0" x2="17" y2="0" stroke-linecap="round"/>
+                    <line x1="-12" y1="-12" x2="-9" y2="-9" stroke-linecap="round"/>
+                    <line x1="9" y1="9" x2="12" y2="12" stroke-linecap="round"/>
+                    <line x1="12" y1="-12" x2="9" y2="-9" stroke-linecap="round"/>
+                    <line x1="-9" y1="9" x2="-12" y2="12" stroke-linecap="round"/>
+                </g>
+
+                <!-- مسار إلكتروني / بوردة دوائر دقيقة -->
+                <g transform="translate(132, 42)" fill="none" stroke="#34d399" stroke-width="1.25">
+                    <path d="M0 16 H26 L38 4 H66" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="0" cy="16" r="2.6" fill="#34d399"/>
+                    <circle cx="66" cy="4" r="2.6" fill="#34d399"/>
+                    <path d="M22 16 L32 28 H58" stroke="#a78bfa" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="58" cy="28" r="2.3" fill="#a78bfa"/>
+                </g>
+
+                <!-- ترس صغير ثانوي -->
+                <g transform="translate(238, 92)" fill="none" stroke="#fbbf24" stroke-width="1.2">
+                    <circle cx="0" cy="0" r="8.5"/>
+                    <circle cx="0" cy="0" r="3"/>
+                    <line x1="0" y1="-11.5" x2="0" y2="-8.5"/>
+                    <line x1="0" y1="8.5" x2="0" y2="11.5"/>
+                    <line x1="-11.5" y1="0" x2="-8.5" y2="0"/>
+                    <line x1="8.5" y1="0" x2="11.5" y2="0"/>
+                </g>
+
+                <!-- شريحة إلكترونية / معالج مصغر مع أرجل توصيل -->
+                <g transform="translate(52, 168)" fill="none" stroke="#a78bfa" stroke-width="1.3">
+                    <rect x="0" y="0" width="28" height="28" rx="4"/>
+                    <rect x="7" y="7" width="14" height="14" rx="2" stroke="#38bdf8" stroke-width="1.1"/>
+                    <line x1="6" y1="-5" x2="6" y2="0" stroke="#94a3b8"/>
+                    <line x1="14" y1="-5" x2="14" y2="0" stroke="#94a3b8"/>
+                    <line x1="22" y1="-5" x2="22" y2="0" stroke="#94a3b8"/>
+                    <line x1="6" y1="28" x2="6" y2="33" stroke="#94a3b8"/>
+                    <line x1="14" y1="28" x2="14" y2="33" stroke="#94a3b8"/>
+                    <line x1="22" y1="28" x2="22" y2="33" stroke="#94a3b8"/>
+                </g>
+
+                <!-- موجة إشارة إلكترونية / ذبذبة هادئة -->
+                <g transform="translate(132, 178)" fill="none" stroke="#38bdf8" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 12 H14 L20 2 L28 22 L35 12 H58"/>
+                </g>
+
+                <!-- نجوم وتوهج نقطي متناثر بهدوء -->
+                <circle cx="222" cy="198" r="2.2" fill="#e2e8f0"/>
+                <path d="M106 244 L107.6 248.4 L112 250 L107.6 251.6 L106 256 L104.4 251.6 L100 250 L104.4 248.4 Z" fill="#fbbf24"/>
+                <circle cx="186" cy="252" r="1.8" fill="#34d399"/>
+                <circle cx="256" cy="242" r="2" fill="#94a3b8"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#studyDoodlePattern)"/>
+    </svg>
+
+    <!-- رسالة تنبيه داخلية بديلة عن alert() -->
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-emerald-400/40 text-emerald-200 text-sm font-semibold shadow-2xl backdrop-blur-md transition-all"></div>
+
+    <!-- شاشة البداية (Onboarding) -->
+    <section id="onboardingScreen" class="relative z-40 min-h-screen flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg rounded-3xl bg-slate-950/80 border border-indigo-400/25 p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+            <div class="text-center mb-6">
+                <p class="font-ruqaa text-3xl sm:text-4xl text-amber-300 mb-2 drop-shadow">حدد حلمك واسعى</p>
+                <p class="text-slate-300 text-sm">جهّز مساحتك الخاصة للمذاكرة والعبادة والتركيز</p>
+            </div>
+
+            <form id="onboardingForm" class="space-y-4">
+                <div>
+                    <label for="inputName" class="block text-sm font-bold text-slate-200 mb-1.5">الاسم</label>
+                    <input type="text" id="inputName" required placeholder="اكتب اسمك هنا..."
+                        class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 focus:outline-none px-4 py-3 text-white placeholder-slate-500 transition">
+                </div>
+
+                <div>
+                    <label for="inputYear" class="block text-sm font-bold text-slate-200 mb-1.5">السنة الدراسية</label>
+                    <input type="text" id="inputYear" required placeholder="مثال: الصف الثالث الثانوي"
+                        class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 focus:outline-none px-4 py-3 text-white placeholder-slate-500 transition">
+                </div>
+
+                <div>
+                    <label for="inputBirthday" class="block text-sm font-bold text-slate-200 mb-1.5">تاريخ عيد الميلاد</label>
+                    <input type="date" id="inputBirthday" required
+                        class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 focus:outline-none px-4 py-3 text-white transition">
+                </div>
+
+                <p id="onboardingError" class="text-rose-400 text-xs font-semibold hidden"></p>
+
+                <button type="submit"
+                    class="w-full mt-2 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold py-3.5 px-6 shadow-lg shadow-emerald-500/25 transition transform active:scale-[0.99]">
+                    استعن بالله وابدأ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- التطبيق الرئيسي بعد تسجيل البيانات -->
+    <div id="mainApp" class="relative z-10 min-h-screen hidden flex-col">
+        <!-- الشريط العلوي المصغر: زر الستارة + التاريخ الميلادي والهجري + الساعة الرقمية -->
+        <div class="w-full bg-slate-950/75 border-b border-white/10 backdrop-blur-md px-4 py-1.5 flex items-center justify-between gap-2 text-xs text-slate-300 sticky top-0 z-30">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button id="sidebarToggleBtn" type="button" aria-label="فتح أو إغلاق القائمة الجانبية" title="إظهار / إخفاء القائمة"
+                    class="px-2.5 py-1.5 rounded-xl bg-[#1b1411] border border-amber-400/25 text-amber-200 hover:bg-[#2a201b] flex items-center gap-1.5 font-bold transition shadow shrink-0">
+                    <i id="sidebarToggleIcon" data-lucide="panel-right-open" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline text-[11px]">القائمة</span>
+                </button>
+                <div class="truncate space-x-2 space-x-reverse text-[11px] sm:text-xs">
+                    <span id="topDateText" class="text-slate-300 font-semibold"></span>
+                    <span class="text-slate-600">•</span>
+                    <span id="topHijriDateText" class="text-amber-300/90 font-bold"></span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 font-bold tracking-wider text-emerald-300 bg-slate-900/90 border border-emerald-500/25 px-3 py-0.5 rounded-full shrink-0">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span id="digitalClock">--:--:--</span>
+            </div>
+        </div>
+
+        <div class="flex flex-1 relative overflow-x-hidden">
+            <!-- غطاء الموبايل عند فتح القائمة الجانبية -->
+            <div id="sidebarBackdrop" class="fixed inset-0 bg-black/65 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+            <!-- الشريط الجانبي الرأسي باللون البني المسود الغامق (#1b1411) -->
+            <aside id="sidebar"
+                class="sidebar-brown collapsed fixed lg:static top-0 right-0 bottom-0 z-40 w-72 shrink-0 flex flex-col justify-between p-4 overflow-y-auto">
+                <div class="min-w-[250px] space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-extrabold text-amber-100">مساحتي الخاصة</p>
+                                <p id="sidebarYearTag" class="text-[11px] text-stone-400 truncate max-w-[165px]"></p>
+                            </div>
+                        </div>
+                        <button id="closeSidebarBtn" type="button" title="إخفاء القائمة" class="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-white/10">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <nav class="space-y-1.5" aria-label="القائمة الرئيسية">
+                        <button type="button" data-view="main" class="nav-item-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>الرئيسية</span>
+                        </button>
+
+                        <button type="button" data-view="ledger" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="calendar-check-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>غرفة السجل</span>
+                            <span class="mr-auto text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">أسبوع/شهر/سنة</span>
+                        </button>
+
+                        <button type="button" data-view="account" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="user-circle-2" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                            <span>حسابي</span>
+                        </button>
+
+                        <button type="button" data-view="timer" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="timer" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                            <span>التايمر</span>
+                        </button>
+
+                        <button type="button" data-view="quran" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="book-open" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                            <span>ركن القرآن وأمجد سمير</span>
+                        </button>
+
+                        <button type="button" data-view="platforms" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-purple-400 shrink-0"></i>
+                            <span>منصاتي التعليمية</span>
+                        </button>
+
+                        <button type="button" data-view="youtube" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-stone-200 text-right">
+                            <i data-lucide="youtube" class="w-4 h-4 text-rose-400 shrink-0"></i>
+                            <span>قنوات يوتيوب</span>
+                        </button>
+                    </nav>
+
+                    <!-- مربع العد التنازلي للامتحان بأرقام كبيرة بلون أزرق يميل للسواد -->
+                    <div class="exam-midnight-box rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-sky-300/90 flex items-center gap-1.5">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-blue-500"></i>
+                                <span>عدّاد الامتحان</span>
+                            </span>
+                            <button type="button" onclick="openExamModal()" class="text-[11px] font-bold text-sky-400/80 hover:text-sky-200 underline">
+                                تحديد / تعديل
+                            </button>
+                        </div>
+
+                        <div id="sidebarExamContent" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-white/10 text-[11px] text-stone-400 space-y-2 min-w-[250px]">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-stone-300 font-bold">خلفية الشخبطة:</span>
+                        <button id="cycleDoodleStyleBtn" type="button" onclick="cycleDoodleStyle()"
+                            class="px-2.5 py-1 rounded-lg bg-[#2a201b] hover:bg-[#382b24] border border-amber-400/25 text-amber-200 font-bold transition">
+                            <span id="doodleModeLabel">هادئة</span>
+                        </button>
+                    </div>
+                    <p class="flex items-center gap-1.5 text-emerald-300/90 font-semibold">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>تصفير يومي تلقائي للعبادات وتسجيل تلقائي للسجل</span>
+                    </p>
+                    <p>الكامب والحساب والمنصات محفوظة باستمرار</p>
+                </div>
+            </aside>
+
+            <!-- منطقة المحتوى الرئيسية -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6 transition-all duration-300">
+                <!-- تهنئة عيد الميلاد الخاصة عند تطابق اليوم والشهر -->
+                <div id="birthdayBanner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-indigo-500/20 border border-amber-300/50 p-4 text-center shadow-lg">
+                    <p class="font-ruqaa text-2xl sm:text-3xl text-amber-200">🎉 كل عام وأنت بخير يا <span id="birthdayUserName"></span>! سنة مليئة بالتوفيق وتحقيق الأحلام 🎉</p>
+                </div>
+
+                <!-- الشريط العلوي داخل المحتوى: الاسم + الجملة التشجيعية بخط الرقعة + مؤشر الإنجاز + دائرة التايمر -->
+                <header class="rounded-3xl bg-slate-900/65 border border-white/10 p-4 sm:p-5 backdrop-blur-md flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-center md:text-right">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-white">
+                            أهلاً، <span id="headerUserName" class="text-emerald-300"></span>
+                        </h1>
+                        <span class="hidden sm:inline text-slate-600">|</span>
+                        <p id="headerQuote" class="font-ruqaa text-2xl sm:text-3xl text-amber-300 leading-snug"></p>
+                    </div>
+
+                    <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+                        <!-- مؤشر الإنجاز الكلي (الكامب + الصلوات + الأذكار) -->
+                        <div class="w-40 sm:w-48 bg-slate-950/80 border border-white/10 rounded-2xl p-2.5">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-bold">الإنجاز الكلي</span>
+                                <span id="overallProgressText" class="text-emerald-300 font-extrabold">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                                <div id="overallProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- دائرة التايمر التفاعلية -->
+                        <button id="topTimerCircleBtn" type="button" title="افتح التايمر"
+                            class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-950/90 border-2 border-amber-400/70 hover:border-amber-300 shadow-lg shadow-amber-500/15 flex flex-col items-center justify-center transition transform hover:scale-105 active:scale-95">
+                            <span id="circleTimerDisplay" class="text-xs sm:text-sm font-extrabold text-amber-300 leading-none">25:00</span>
+                            <span id="circleTimerLabel" class="text-[10px] text-slate-300 mt-1">تايمر</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- ================= عرض 1: الرئيسية ================= -->
+                <div id="view-main" class="space-y-6">
+                    <!-- بطاقات الأذكار والصلوات اليومية الخضراء اللامعة الكاملة -->
+                    <section aria-label="الأذكار والصلوات اليومية" class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-emerald-200 flex items-center gap-2">
+                                <i data-lucide="sun-and-moon" class="w-5 h-5 text-emerald-400"></i>
+                                <span>الأذكار والصلوات اليومية الكاملة</span>
+                            </h2>
+                            <span class="text-xs text-slate-400">اضغط «اقرأ» لفتح عدّاد التكرار لكل ذكر</span>
+                        </div>
+
+                        <!-- 4 بطاقات للأذكار الرئيسية: الصباح، المساء، بعد الصلاة، النوم -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+                            <!-- بطاقة أذكار الصباح -->
+                            <div id="cardMorningAdhkar" class="emerald-glow-card rounded-3xl p-4 flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0" onclick="toggleDailyItem('morningAdhkar')">
+                                    <button type="button" id="checkMorningAdhkar" aria-label="إتمام أذكار الصباح"
+                                        class="w-7 h-7 rounded-xl border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 font-bold transition shrink-0">
+                                    </button>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-white truncate">أذكار الصباح</h3>
+                                        <p id="statusMorningAdhkar" class="text-[11px] text-emerald-200/80 truncate">21 ذكراً بالعدّاد</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openAdhkarModal('morning')"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/50 text-emerald-100 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+                                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                                    <span>اقرأ</span>
+                                </button>
+                            </div>
+
+                            <!-- بطاقة أذكار المساء -->
+                            <div id="cardEveningAdhkar" class="emerald-glow-card rounded-3xl p-4 flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0" onclick="toggleDailyItem('eveningAdhkar')">
+                                    <button type="button" id="checkEveningAdhkar" aria-label="إتمام أذكار المساء"
+                                        class="w-7 h-7 rounded-xl border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 font-bold transition shrink-0">
+                                    </button>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-white truncate">أذكار المساء</h3>
+                                        <p id="statusEveningAdhkar" class="text-[11px] text-emerald-200/80 truncate">21 ذكراً بالعدّاد</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openAdhkarModal('evening')"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/50 text-emerald-100 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+                                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                                    <span>اقرأ</span>
+                                </button>
+                            </div>
+
+                            <!-- بطاقة أذكار بعد الصلاة -->
+                            <div id="cardAfterPrayerAdhkar" class="emerald-glow-card rounded-3xl p-4 flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0" onclick="toggleDailyItem('afterPrayerAdhkar')">
+                                    <button type="button" id="checkAfterPrayerAdhkar" aria-label="إتمام أذكار بعد الصلاة"
+                                        class="w-7 h-7 rounded-xl border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 font-bold transition shrink-0">
+                                    </button>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-white truncate">أذكار بعد الصلاة</h3>
+                                        <p id="statusAfterPrayerAdhkar" class="text-[11px] text-emerald-200/80 truncate">تسبيح وتهليل دبر الصلاة</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openAdhkarModal('afterPrayer')"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/50 text-emerald-100 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+                                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                                    <span>اقرأ</span>
+                                </button>
+                            </div>
+
+                            <!-- بطاقة أذكار النوم -->
+                            <div id="cardSleepAdhkar" class="emerald-glow-card rounded-3xl p-4 flex items-center justify-between gap-2.5">
+                                <div class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0" onclick="toggleDailyItem('sleepAdhkar')">
+                                    <button type="button" id="checkSleepAdhkar" aria-label="إتمام أذكار النوم"
+                                        class="w-7 h-7 rounded-xl border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 font-bold transition shrink-0">
+                                    </button>
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-white truncate">أذكار النوم</h3>
+                                        <p id="statusSleepAdhkar" class="text-[11px] text-emerald-200/80 truncate">تحصين قبل النوم</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="openAdhkarModal('sleep')"
+                                    class="px-3 py-1.5 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/50 text-emerald-100 text-xs font-extrabold flex items-center gap-1 transition shrink-0">
+                                    <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                                    <span>اقرأ</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- صف الصلوات المفروضة والسنن + الورد اليومي وباقي صيغ التسبيح والاستغفار بعدّاداتها -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <!-- الصلوات المفروضة والسنن -->
+                            <div class="lg:col-span-6 emerald-glow-card rounded-3xl p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-base font-extrabold text-emerald-100 flex items-center gap-2">
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-emerald-300"></i>
+                                        <span>الصلوات المفروضة والسنن</span>
+                                    </h3>
+                                    <span id="prayersCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-400/30">0 / 9</span>
+                                </div>
+                                <div id="prayersList" class="grid grid-cols-3 gap-2"></div>
+                            </div>
+
+                            <!-- ورد القرآن اليومي وباقي صيغ التسبيح والاستغفار بعدّاداتها -->
+                            <div class="lg:col-span-6 emerald-glow-card rounded-3xl p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-base font-extrabold text-emerald-100 flex items-center gap-2">
+                                        <i data-lucide="gem" class="w-4 h-4 text-emerald-300"></i>
+                                        <span>الورد اليومي وصيغ التسبيح والاستغفار</span>
+                                    </h3>
+                                    <span id="hundredsCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-400/30">0 / 8</span>
+                                </div>
+
+                                <!-- ورد القرآن اليومي -->
+                                <button type="button" id="btnQuranWird" onclick="toggleDailyItem('quranWird')"
+                                    class="w-full rounded-2xl bg-emerald-950/75 hover:bg-emerald-900/75 border border-emerald-400/35 p-3 flex items-center justify-between transition">
+                                    <div class="flex items-center gap-2.5">
+                                        <span id="checkQuranWird" class="w-6 h-6 rounded-lg border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 text-xs font-extrabold"></span>
+                                        <span class="text-xs sm:text-sm font-extrabold text-white">ورد القرآن الكريم اليومي</span>
+                                    </div>
+                                    <span id="statusQuranWird" class="text-[11px] font-bold text-emerald-300">غير مكتمل</span>
+                                </button>
+
+                                <!-- شبكة صيغ التسبيح والتهليل والاستغفار والصلاة على النبي بعدّاداتها -->
+                                <div id="tasbihGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الكامب الدراسي: مربع ملموم بتواريخ البداية والنهاية وإمكانية الحذف -->
+                    <section aria-label="الكامب الدراسي" class="rounded-3xl bg-slate-900/65 border border-white/10 p-4 sm:p-6 backdrop-blur-md space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                                    <i data-lucide="rocket" class="w-5 h-5 text-amber-400"></i>
+                                    <span>الكامب الدراسي</span>
+                                </h2>
+                                <p class="text-xs text-slate-400 mt-0.5">أنشئ الكامب الخاص بك بتحديد تاريخ البداية والنهاية وتحكم فيه بالكامل</p>
+                            </div>
+                            <button type="button" id="createCampBtn" onclick="openCreateCampModal()"
+                                class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow transition">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>إنشاء كامب جديد</span>
+                            </button>
+                        </div>
+
+                        <!-- بطاقة ملخص الكامب الصغير -->
+                        <div id="campCompactCard" class="hidden rounded-2xl bg-gradient-to-l from-amber-500/15 via-slate-950/85 to-slate-950/85 border border-amber-400/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 id="campTitleDisplay" class="text-base font-extrabold text-amber-200"></h3>
+                                    <span id="campDaysCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30"></span>
+                                </div>
+                                <p id="campDatesDisplay" class="text-xs text-slate-300"></p>
+                                <p id="campOverallDayProgress" class="text-xs font-bold text-emerald-300"></p>
+                            </div>
+
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" id="toggleCampDetailsBtn" onclick="toggleCampWorkspace()"
+                                    class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                                    فتح الكامب
+                                </button>
+                                <button type="button" onclick="confirmDeleteCamp()"
+                                    class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-extrabold flex items-center gap-1 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>حذف</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- رسالة عند عدم وجود كامب -->
+                        <div id="campEmptyState" class="rounded-2xl bg-slate-950/60 border border-dashed border-white/15 p-6 text-center space-y-2">
+                            <p class="text-sm font-bold text-slate-300">لا يوجد كامب نشط حالياً</p>
+                            <p class="text-xs text-slate-400">اضغط على «إنشاء كامب جديد» وحدد اسمه وتاريخ البداية والنهاية</p>
+                        </div>
+
+                        <!-- مساحة تفاصيل أيام ومواد الكامب -->
+                        <div id="campWorkspaceBox" class="hidden space-y-4 pt-3 border-t border-white/10">
+                            <div class="flex items-center justify-between">
+                                <span id="campDayProgressText" class="text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl"></span>
+                                <button type="button" onclick="toggleCampWorkspace(false)" class="text-xs text-slate-400 hover:text-white">طي التفاصيل ▲</button>
+                            </div>
+
+                            <!-- أزرار الأيام حسب التواريخ المحددة -->
+                            <div id="campDaysTabs" class="flex items-center gap-2 overflow-x-auto pb-2"></div>
+
+                            <!-- شبكة المواد الأربع -->
+                            <div id="campSubjectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
+                    </section>
+
+                    <!-- بطاقتا وصول سريع لغرفة السجل ودوائر يوتيوب -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <section class="rounded-3xl bg-gradient-to-l from-emerald-950/60 via-slate-900/75 to-slate-900/75 border border-emerald-400/30 p-4 sm:p-5 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                                    <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-base font-extrabold text-white truncate">غرفة السجل (أسبوعي / شهري / سنوي)</h3>
+                                    <p class="text-xs text-slate-300 truncate">متابعة التزامك بألوان مضيئة أخضر وأحمر</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="switchView('ledger')"
+                                class="px-4 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition shrink-0">
+                                فتح السجل
+                            </button>
+                        </section>
+
+                        <section class="rounded-3xl bg-gradient-to-l from-rose-950/55 via-slate-900/75 to-slate-900/75 border border-rose-400/30 p-4 sm:p-5 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-12 h-12 rounded-full bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 shrink-0">
+                                    <i data-lucide="youtube" class="w-6 h-6"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-base font-extrabold text-white truncate">دوائر قنوات يوتيوب المفضلة</h3>
+                                    <p class="text-xs text-slate-300 truncate">وصول سريع لقنواتك أو إضافة قنوات جديدة</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="switchView('youtube')"
+                                class="px-4 py-2 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold transition shrink-0">
+                                صفحة الدوائر
+                            </button>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ================= عرض 2: غرفة السجل (أسبوعي / شهري / سنوي بالأخضر والأحمر المضيئ) ================= -->
+                <section id="view-ledger" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-5 sm:p-6 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+                                    <i data-lucide="calendar-check-2" class="w-6 h-6 text-emerald-400"></i>
+                                    <span>غرفة السجل</span>
+                                </h2>
+                                <p class="text-xs text-slate-400 mt-1">سجل التزامك الأسبوعي والشهري والسنوي — أخضر مضيء للمنجز وأحمر مضيء لغير المكتمل أو المتعثر</p>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-xs font-bold">
+                                <span class="flex items-center gap-1.5 text-emerald-300">
+                                    <span class="w-3.5 h-3.5 rounded-full ledger-green inline-block"></span>
+                                    <span>منجز (أخضر مضيء)</span>
+                                </span>
+                                <span class="flex items-center gap-1.5 text-rose-300">
+                                    <span class="w-3.5 h-3.5 rounded-full ledger-red inline-block"></span>
+                                    <span>غير مكتمل (أحمر مضيء)</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- أزرار التبديل بين الأسبوعي والشهري والسنوي -->
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2 bg-slate-950/80 p-1.5 rounded-2xl border border-white/10">
+                                <button type="button" id="ledgerTabWeekly" onclick="switchLedgerTab('weekly')"
+                                    class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition">
+                                    السجل الأسبوعي
+                                </button>
+                                <button type="button" id="ledgerTabMonthly" onclick="switchLedgerTab('monthly')"
+                                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition">
+                                    السجل الشهري
+                                </button>
+                                <button type="button" id="ledgerTabYearly" onclick="switchLedgerTab('yearly')"
+                                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition">
+                                    السجل السنوي
+                                </button>
+                            </div>
+
+                            <button type="button" onclick="syncTodayIntoLedger(true)"
+                                class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-400/30 text-emerald-200 text-xs font-bold flex items-center gap-1.5 transition">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>تحديث سجل اليوم الآن</span>
+                            </button>
+                        </div>
+
+                        <!-- ملخص الإحصائيات الحالية -->
+                        <div id="ledgerStatsBar" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+
+                        <!-- محتوى التبويب المختار -->
+                        <div id="ledgerContentArea" class="space-y-4"></div>
+                    </div>
+                </section>
+
+                <!-- ================= عرض 3: حسابي ================= -->
+                <section id="view-account" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-6 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                            <div>
+                                <h2 class="text-xl font-extrabold text-white">حسابي الشخصي</h2>
+                                <p class="text-xs text-slate-400">بياناتك محفوظة على جهازك ويمكنك تعديلها في أي وقت</p>
+                            </div>
+                            <button type="button" id="toggleEditProfileBtn" onclick="toggleProfileEdit(true)"
+                                class="px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold flex items-center gap-1.5 transition">
+                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                                <span>تعديل البيانات</span>
+                            </button>
+                        </div>
+
+                        <!-- عرض البيانات -->
+                        <div id="profileDisplayBox" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4">
+                                <p class="text-xs text-slate-400 mb-1">الاسم</p>
+                                <p id="accNameText" class="text-lg font-extrabold text-white"></p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4">
+                                <p class="text-xs text-slate-400 mb-1">السنة الدراسية</p>
+                                <p id="accYearText" class="text-lg font-extrabold text-emerald-300"></p>
+                            </div>
+                            <div class="rounded-2xl bg-slate-950/70 border border-white/10 p-4">
+                                <p class="text-xs text-slate-400 mb-1">تاريخ عيد الميلاد</p>
+                                <p id="accBirthdayText" class="text-lg font-extrabold text-amber-300"></p>
+                            </div>
+                        </div>
+
+                        <!-- العد التنازلي لعيد الميلاد القادم -->
+                        <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-sky-500/15 border border-amber-400/30 p-4 flex items-center justify-between flex-wrap gap-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="cake" class="w-6 h-6 text-amber-300"></i>
+                                <div>
+                                    <p class="text-sm font-extrabold text-white">العد التنازلي لعيد الميلاد القادم</p>
+                                    <p id="birthdayCountdownText" class="text-xs text-amber-200 mt-0.5"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- نموذج تعديل البيانات -->
+                        <form id="profileEditForm" class="hidden space-y-4 pt-2 border-t border-white/10">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم</label>
+                                    <input type="text" id="editNameInput" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">السنة الدراسية</label>
+                                    <input type="text" id="editYearInput" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1">تاريخ عيد الميلاد</label>
+                                    <input type="date" id="editBirthdayInput" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">حفظ التعديلات</button>
+                                <button type="button" onclick="toggleProfileEdit(false)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ================= عرض 4: التايمر ================= -->
+                <section id="view-timer" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-6 sm:p-8 max-w-2xl mx-auto text-center space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                            <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                            <span>يتوقف تلقائياً عند انتهاء الوقت ويبدأ الجولة التالية بإرادتك</span>
+                        </div>
+
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full bg-slate-950 border-4 border-amber-400/70 shadow-2xl shadow-amber-500/15 flex flex-col items-center justify-center">
+                            <span id="bigTimerDisplay" class="text-4xl sm:text-5xl font-extrabold text-white tracking-wider">25:00</span>
+                            <span id="timerStatusText" class="text-xs font-bold text-amber-300 mt-2">جاهز للبدء</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button type="button" id="startPauseTimerBtn" onclick="toggleTimerStartPause()"
+                                class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                                ابدأ الجولة
+                            </button>
+                            <button type="button" onclick="resetTimerToConfigured()"
+                                class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition">
+                                إعادة ضبط
+                            </button>
+                        </div>
+
+                        <!-- ضبط مدة الجلسة -->
+                        <div class="pt-4 border-t border-white/10 space-y-3">
+                            <p class="text-xs font-bold text-slate-300">ضبط مدة الجلسة (بالدقائق)</p>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <button type="button" onclick="setTimerMinutes(25)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-white/10 text-xs font-bold">25 دقيقة</button>
+                                <button type="button" onclick="setTimerMinutes(45)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-white/10 text-xs font-bold">45 دقيقة</button>
+                                <button type="button" onclick="setTimerMinutes(60)" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 border border-white/10 text-xs font-bold">60 دقيقة</button>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="customMinutesInput" min="1" max="180" placeholder="دقائق"
+                                        class="w-20 rounded-xl bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white text-center focus:border-amber-400 focus:outline-none">
+                                    <button type="button" onclick="applyCustomMinutes()" class="px-3 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200 text-xs font-bold">تطبيق</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= عرض 5: ركن القرآن وأمجد سمير ================= -->
+                <section id="view-quran" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-6 space-y-6">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-teal-300 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-5 h-5"></i>
+                                <span>ركن القرآن وأمجد سمير</span>
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-1">روابط سريعة لملفات المصحف PDF ومصادر الحفظ والمراجعة</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="rounded-2xl bg-teal-950/40 border border-teal-400/30 p-5 space-y-3">
+                                <h3 class="text-base font-extrabold text-white">المصحف الشريف (PDF)</h3>
+                                <p class="text-xs text-slate-300">افتح المصحف للقراءة والورد اليومي بسهولة.</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="https://ia800701.us.archive.org/18/items/quran_pdf_202004/quran.pdf" target="_blank" rel="noopener noreferrer"
+                                        class="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        <span>فتح المصحف PDF</span>
+                                    </a>
+                                    <button type="button" onclick="openPdfPreview('https://ia800701.us.archive.org/18/items/quran_pdf_202004/quran.pdf', 'المصحف الشريف')"
+                                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-200 text-xs font-bold">معاينة داخلية</button>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl bg-indigo-950/40 border border-indigo-400/30 p-5 space-y-3">
+                                <h3 class="text-base font-extrabold text-white">ركن الشيخ أمجد سمير</h3>
+                                <p class="text-xs text-slate-300">دروس التزكية، الفقه، وشرح المعاني والخواطر الإيمانية.</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="https://www.youtube.com/results?search_query=%D8%A3%D9%85%D8%AC%D8%AF+%D8%B3%D9%85%D9%8A%D8%B1" target="_blank" rel="noopener noreferrer"
+                                        class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+                                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                                        <span>دروس أمجد سمير</span>
+                                    </a>
+                                    <button type="button" onclick="addCustomResource('quran')"
+                                        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-200 text-xs font-bold">+ إضافة ملف/رابط</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- روابط مضافة من المستخدم -->
+                        <div id="customQuranLinks" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+
+                        <!-- معاينة PDF اختيارية -->
+                        <div id="pdfViewerBox" class="hidden rounded-2xl bg-slate-950 border border-white/10 p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span id="pdfViewerTitle" class="text-sm font-bold text-teal-300"></span>
+                                <button type="button" onclick="closePdfPreview()" class="text-xs text-rose-400 hover:underline">إغلاق المعاينة</button>
+                            </div>
+                            <iframe id="pdfIframe" src="" class="w-full h-96 rounded-xl bg-white"></iframe>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= عرض 6: غرفة منصاتي التعليمية ================= -->
+                <section id="view-platforms" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-purple-400/20 p-5 sm:p-6 space-y-6 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
+                                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-extrabold text-purple-200">غرفة منصاتي التعليمية</h2>
+                                    <p class="text-xs text-slate-400 mt-0.5">جميع منصاتك الدراسية في مكان واحد مع إمكانية الإضافة والتعديل والحذف والفتح الفوري</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openAddPlatformModal()"
+                                class="px-4 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-lg shadow-purple-500/20 transition">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>إضافة منصة جديدة</span>
+                            </button>
+                        </div>
+
+                        <div id="platformsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </section>
+
+                <!-- ================= عرض 7: غرفة قنوات يوتيوب (الدوائر) ================= -->
+                <section id="view-youtube" class="hidden space-y-5">
+                    <div class="rounded-3xl bg-slate-900/75 border border-rose-400/20 p-5 sm:p-6 space-y-6 shadow-xl">
+                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-rose-500/20 border border-rose-400/35 flex items-center justify-center text-rose-300">
+                                    <i data-lucide="youtube" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-extrabold text-rose-200">غرفة قنوات يوتيوب المفضلة</h2>
+                                    <p class="text-xs text-slate-400 mt-0.5">دوائر تفاعلية للوصول السريع لقنواتك مع دعم الإضافة والتعديل والحذف</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openAddChannelModal()"
+                                class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-lg shadow-rose-500/20 transition">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>إضافة قناة دائرية</span>
+                            </button>
+                        </div>
+
+                        <!-- حاوية دوائر القنوات -->
+                        <div id="youtubeCirclesContainer" class="flex flex-wrap items-start justify-center sm:justify-start gap-7 pt-2"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= نافذة قارئ الأذكار التفاعلية ================= -->
+    <div id="adhkarModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div class="w-full max-w-3xl max-h-[90vh] rounded-3xl bg-slate-950 border border-emerald-400/35 shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-5 bg-slate-900/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button type="button" id="tabMorningAdhkar" onclick="switchAdhkarTab('morning')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition">
+                        أذكار الصباح
+                    </button>
+                    <button type="button" id="tabEveningAdhkar" onclick="switchAdhkarTab('evening')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        أذكار المساء
+                    </button>
+                    <button type="button" id="tabAfterPrayerAdhkar" onclick="switchAdhkarTab('afterPrayer')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        بعد الصلاة
+                    </button>
+                    <button type="button" id="tabSleepAdhkar" onclick="switchAdhkarTab('sleep')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        أذكار النوم
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span id="adhkarModalProgress" class="text-xs font-bold text-emerald-300"></span>
+                    <button type="button" onclick="closeAdhkarModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="adhkarItemsContainer" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+
+            <div class="p-4 bg-slate-900/90 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="resetCurrentAdhkarTab()"
+                    class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition">
+                    تصفير عدّادات هذه القائمة
+                </button>
+                <button type="button" onclick="markCurrentAdhkarCompleteAndClose()"
+                    class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+                    إتمام وحفظ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة حوار عامة (امتحان / كامب / منصات / يوتيوب / روابط) ================= -->
+    <div id="genericModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-slate-900 border border-white/15 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="genericModalTitle" class="text-base font-extrabold text-white"></h3>
+                <button type="button" onclick="closeGenericModal()" class="text-slate-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="genericModalForm" class="space-y-3.5">
+                <div id="genericModalFields" class="space-y-3"></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeGenericModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ================= الثوابت والمفاتيح =================
+        const STORAGE_KEY = 'space_camp_dashboard_v3';
+        const QUOTES = [
+            'من جدّ وجد، ومن سار على الدرب وصل',
+            'خطوة صغيرة كل يوم تصنع المعجزات',
+            'استعن بالله ولا تعجز، فالسماء تتسع لحلمك',
+            'الاستمرارية تهزم الانقطاع ولو بقليل دائم',
+            'اجعل سعيك عبادة، ووقتك أمانة، وحلمك قريباً'
+        ];
+        const PRAYERS = [
+            'الفجر',
+            'الظهر',
+            'العصر',
+            'المغرب',
+            'العشاء',
+            'السنن الرواتب',
+            'صلاة الضحى',
+            'قيام الليل',
+            'صلاة الوتر'
+        ];
+        const SUBJECTS = [
+            { id: 'arabic', name: 'عربي', cssClass: 'subject-arabic', badgeClass: 'bg-amber-400/20 text-amber-200 border-amber-300/40' },
+            { id: 'english', name: 'إنجليزي', cssClass: 'subject-english', badgeClass: 'bg-sky-400/20 text-sky-200 border-sky-300/40' },
+            { id: 'physics', name: 'فيزياء', cssClass: 'subject-physics', badgeClass: 'bg-purple-400/20 text-purple-200 border-purple-300/40' },
+            { id: 'history', name: 'تاريخ', cssClass: 'subject-history', badgeClass: 'bg-rose-400/20 text-rose-200 border-rose-300/40' }
+        ];
+        const STEPS = [
+            { key: 'study', label: 'مذاكرة' },
+            { key: 'solve', label: 'حل' },
+            { key: 'review', label: 'تصحيح الحل' }
+        ];
+
+        // صيغ التسبيح والتهليل والاستغفار والصلاة على النبي بعدّاداتها
+        const TASBIH_ITEMS = [
+            { id: 'subhan', label: 'سبحان الله وبحمده', target: 100 },
+            { id: 'istighfar', label: 'أستغفر الله وأتوب إليه', target: 100 },
+            { id: 'subhanOnly', label: 'سبحان الله', target: 100 },
+            { id: 'hamd', label: 'الحمد لله', target: 100 },
+            { id: 'tahlil', label: 'لا إله إلا الله', target: 100 },
+            { id: 'takbir', label: 'الله أكبر', target: 100 },
+            { id: 'hawqala', label: 'لا حول ولا قوة إلا بالله', target: 100 },
+            { id: 'salawat', label: 'اللهم صل وسلم على نبينا محمد ﷺ', target: 100 }
+        ];
+
+        // قائمة أذكار الصباح بعدّادات التكرار
+        const MORNING_ADHKAR_LIST = [
+            { id: 'm1', title: 'آية الكرسي', text: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...', count: 1 },
+            { id: 'm2', title: 'المعوذات', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ', count: 3 },
+            { id: 'm3', title: 'سيد الأذكار الصباحية', text: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.', count: 1 },
+            { id: 'm4', title: 'ذكر الصباح والمساء', text: 'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.', count: 1 },
+            { id: 'm5', title: 'سيد الاستغفار', text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.', count: 1 },
+            { id: 'm6', title: 'شهادة الإشهاد', text: 'اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك.', count: 4 },
+            { id: 'm7', title: 'شكر النعمة', text: 'اللهم ما أصبح بي من نعمة أو بأحد من خلقك، فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.', count: 1 },
+            { id: 'm8', title: 'دعاء العافية', text: 'اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر لا إله إلا أنت.', count: 3 },
+            { id: 'm9', title: 'حسبنا الله', text: 'حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم.', count: 7 },
+            { id: 'm10', title: 'الاستغاثة بالحي القيوم', text: 'يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.', count: 1 },
+            { id: 'm11', title: 'دعاء الهم والكسل', text: 'اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال.', count: 1 },
+            { id: 'm12', title: 'عالم الغيب والشهادة', text: 'اللهم عالم الغيب والشهادة فاطر السموات والأرض رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً، أو أجره إلى مسلم.', count: 1 },
+            { id: 'm13', title: 'الحفظ باسم الله', text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.', count: 3 },
+            { id: 'm14', title: 'الرضا بالله ودينه ونبيه', text: 'رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.', count: 3 },
+            { id: 'm15', title: 'تسبيح العدد والرضا', text: 'سبحان الله وبحمده عدد خلقه ورضى نفسه وزنة عرشه ومداد كلماته.', count: 3 },
+            { id: 'm16', title: 'فطرة الإسلام', text: 'أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً، وما كان من المشركين.', count: 1 },
+            { id: 'm17', title: 'كلمات الله التامات', text: 'أعوذ بكلمات الله التامات من شر ما خلق.', count: 3 },
+            { id: 'm18', title: 'التهليل عشر مرات', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', count: 10 },
+            { id: 'm19', title: 'الصلاة على النبي ﷺ', text: 'اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين.', count: 10 },
+            { id: 'm20', title: 'التسبيح مئة مرة', text: 'سبحان الله وبحمده.', count: 100 },
+            { id: 'm21', title: 'الاستغفار مئة مرة', text: 'أستغفر الله وأتوب إليه.', count: 100 }
+        ];
+
+        const EVENING_ADHKAR_LIST = MORNING_ADHKAR_LIST.map(item => {
+            let text = item.text
+                .replaceAll('أصبحنا وأصبح الملك لله', 'أمسينا وأمسى الملك لله')
+                .replaceAll('خير ما في هذا اليوم وخير ما بعده', 'خير ما في هذه الليلة وخير ما بعدها')
+                .replaceAll('شر ما في هذا اليوم وشر ما بعده', 'شر ما في هذه الليلة وشر ما بعدها')
+                .replaceAll('اللهم بك أصبحنا، وبك أمسينا', 'اللهم بك أمسينا، وبك أصبحنا')
+                .replaceAll('اللهم إني أصبحت أشهدك', 'اللهم إني أمسيت أشهدك')
+                .replaceAll('اللهم ما أصبح بي من نعمة', 'اللهم ما أمسى بي من نعمة')
+                .replaceAll('أصبحنا على فطرة الإسلام', 'أمسينا على فطرة الإسلام');
+            let title = item.title.includes('الصباح') ? item.title.replace('الصباح', 'المساء') : item.title;
+            return { ...item, id: 'e_' + item.id, title, text };
+        });
+
+        const AFTER_PRAYER_ADHKAR_LIST = [
+            { id: 'ap1', title: 'الاستغفار والسلام', text: 'أستغفر الله (ثلاثاً) .. اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.', count: 1 },
+            { id: 'ap2', title: 'لا إله إلا الله وحده لا شريك له', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.', count: 1 },
+            { id: 'ap3', title: 'سبحان الله', text: 'سبحان الله (33 مرة).', count: 33 },
+            { id: 'ap4', title: 'الحمد لله', text: 'الحمد لله (33 مرة).', count: 33 },
+            { id: 'ap5', title: 'الله أكبر', text: 'الله أكبر (33 مرة).', count: 33 },
+            { id: 'ap6', title: 'تمام المئة', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', count: 1 },
+            { id: 'ap7', title: 'آية الكرسي', text: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...', count: 1 },
+            { id: 'ap8', title: 'المعوذات', text: 'قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ', count: 1 }
+        ];
+
+        const SLEEP_ADHKAR_LIST = [
+            { id: 'sl1', title: 'النفث في الكفين بالمعوذات', text: 'يجمع كفيه ثم ينفث فيهما فيقرأ: قُلْ هُوَ اللَّهُ أَحَدٌ، قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، قُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثم يمسح بهما ما استطاع من جسده.', count: 3 },
+            { id: 'sl2', title: 'آية الكرسي', text: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...', count: 1 },
+            { id: 'sl3', title: 'آمن الرسول (أواخر البقرة)', text: 'آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ...', count: 1 },
+            { id: 'sl4', title: 'باسمك ربي وضعت جنبي', text: 'باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.', count: 1 },
+            { id: 'sl5', title: 'اللهم باسمك أموت وأحيا', text: 'باسمك اللهم أموت وأحيا.', count: 1 },
+            { id: 'sl6', title: 'التسبيح قبل النوم', text: 'سبحان الله (33 مرة) • الحمد لله (33 مرة) • الله أكبر (34 مرة).', count: 1 },
+            { id: 'sl7', title: 'دعاء تفويض الأمر لله', text: 'اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.', count: 1 }
+        ];
+
+        // ================= حالة التطبيق والبيانات =================
+        function getTodayKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function createDefaultDailyState() {
+            const prayersObj = {};
+            PRAYERS.forEach(p => { prayersObj[p] = false; });
+            const hundredsObj = {};
+            TASBIH_ITEMS.forEach(t => { hundredsObj[t.id] = 0; });
+            return {
+                dateKey: getTodayKey(),
+                morningAdhkar: false,
+                eveningAdhkar: false,
+                afterPrayerAdhkar: false,
+                sleepAdhkar: false,
+                quranWird: false,
+                prayers: prayersObj,
+                hundreds: hundredsObj,
+                adhkarProgress: { morning: {}, evening: {}, afterPrayer: {}, sleep: {} }
+            };
+        }
+
+        function createCampDayFromDate(index, dateStr) {
+            const subjects = {};
+            SUBJECTS.forEach(s => {
+                subjects[s.id] = { study: false, solve: false, review: false, note: '' };
+            });
+            return {
+                id: 'day_' + (index + 1),
+                label: `اليوم ${index + 1}`,
+                dateStr: dateStr,
+                subjects
+            };
+        }
+
+        function buildInitialLedgerRecords() {
+            // بناء سجل أولي للأيام السابقة في السنة الحالية لتوضيح خريطة الالتزام بالأخضر والأحمر المضيئ
+            const records = {};
+            const today = new Date();
+            for (let offset = 28; offset >= 1; offset--) {
+                const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset);
+                const key = formatDateKey(d);
+                const dayNum = d.getDate();
+                const isDone = ((dayNum + offset) % 3 !== 0);
+                records[key] = {
+                    completed: isDone,
+                    score: isDone ? (75 + ((dayNum * 7) % 25)) : (25 + ((dayNum * 5) % 30)),
+                    manualOverride: false
+                };
+            }
+            return records;
+        }
+
+        function createDefaultState() {
+            return {
+                profile: null,
+                exam: {
+                    title: 'امتحان نهاية العام',
+                    date: '2027-06-15'
+                },
+                doodleStyle: 'calm', // 'calm' | 'vivid' | 'off'
+                daily: createDefaultDailyState(),
+                ledger: {
+                    activeTab: 'weekly', // 'weekly' | 'monthly' | 'yearly'
+                    records: buildInitialLedgerRecords()
+                },
+                camp: null,
+                timer: {
+                    configuredSeconds: 25 * 60,
+                    remainingSeconds: 25 * 60,
+                    isRunning: false,
+                    completedWaitingManual: false
+                },
+                quranResources: [],
+                platforms: [
+                    { id: 'p1', name: 'منصة نجوى التعليمية', url: 'https://www.nagwa.com', desc: 'شروحات وتدريبات تفاعلية في المواد الدراسية' },
+                    { id: 'p2', name: 'بنك المعرفة المصري', url: 'https://www.ekb.eg', desc: 'مصادر ومراجع تعليمية وكتب إلكترونية موثوقة' },
+                    { id: 'p3', name: 'أكاديمية خان التعليمية', url: 'https://ar.khanacademy.org', desc: 'دروس وتمارين متدرجة لتقوية الفهم والحل' }
+                ],
+                youtubeChannels: [
+                    { id: 'yt1', name: 'بسطتهالك', url: 'https://www.youtube.com/@bassthalk', accent: 'from-rose-600 to-red-800' },
+                    { id: 'yt2', name: 'الفيزياء مع محمد عبد المعبود', url: 'https://www.youtube.com/results?search_query=%D9%85%D8%AD%D9%85%D8%AF+%D8%B9%D8%A8%D8%AF+%D8%A7%D9%84%D9%85%D8%B9%D8%A8%D9%88%D8%AF', accent: 'from-purple-600 to-indigo-800' },
+                    { id: 'yt3', name: 'دروس أونلاين', url: 'https://www.youtube.com/@DroosOnline4u', accent: 'from-amber-500 to-orange-700' },
+                    { id: 'yt4', name: 'أمجد سمير', url: 'https://www.youtube.com/results?search_query=%D8%A3%D9%85%D8%AC%D8%AF+%D8%B3%D9%85%D9%8A%D8%B1', accent: 'from-emerald-600 to-teal-800' }
+                ]
+            };
+        }
+
+        let appState = loadState();
+        let activeAdhkarTab = 'morning';
+        let activeCampDayId = null;
+        let currentModalSubmitHandler = null;
+        let timerIntervalId = null;
+        let quoteIndex = 0;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createDefaultState();
+                const parsed = JSON.parse(raw);
+                const def = createDefaultState();
+                const mergedDaily = Object.assign(createDefaultDailyState(), parsed.daily || {});
+                mergedDaily.prayers = Object.assign(createDefaultDailyState().prayers, (parsed.daily && parsed.daily.prayers) || {});
+                mergedDaily.hundreds = Object.assign(createDefaultDailyState().hundreds, (parsed.daily && parsed.daily.hundreds) || {});
+                mergedDaily.adhkarProgress = Object.assign(
+                    { morning: {}, evening: {}, afterPrayer: {}, sleep: {} },
+                    (parsed.daily && parsed.daily.adhkarProgress) || {}
+                );
+                const mergedLedger = Object.assign(
+                    { activeTab: 'weekly', records: buildInitialLedgerRecords() },
+                    parsed.ledger || {}
+                );
+                return Object.assign(def, parsed, {
+                    daily: mergedDaily,
+                    ledger: mergedLedger,
+                    timer: Object.assign(def.timer, parsed.timer || {}),
+                    platforms: Array.isArray(parsed.platforms) ? parsed.platforms : def.platforms,
+                    youtubeChannels: Array.isArray(parsed.youtubeChannels) ? parsed.youtubeChannels : def.youtubeChannels,
+                    quranResources: Array.isArray(parsed.quranResources) ? parsed.quranResources : def.quranResources
+                });
+            } catch (err) {
+                console.error('خطأ في قراءة البيانات المحفوظة:', err);
+                return createDefaultState();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error('خطأ في حفظ البيانات:', err);
+            }
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            banner.textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3000);
+        }
+
+        function normalizeUrl(rawUrl) {
+            const trimmed = (rawUrl || '').trim();
+            if (!trimmed) return 'https://www.youtube.com';
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return 'https://' + trimmed;
+        }
+
+        // ================= التحقق من التصفير اليومي التلقائي =================
+        function checkDailyReset() {
+            const today = getTodayKey();
+            if (appState.daily.dateKey !== today) {
+                // حفظ سجل اليوم السابق قبل التصفير
+                syncDateToLedger(appState.daily.dateKey, false);
+                appState.daily = createDefaultDailyState();
+                appState.daily.dateKey = today;
+                saveState();
+            }
+            syncDateToLedger(today, false);
+        }
+
+        function calculateDailyCompletionRatio() {
+            let total = 0;
+            let done = 0;
+
+            const dhikrKeys = ['morningAdhkar', 'eveningAdhkar', 'afterPrayerAdhkar', 'sleepAdhkar', 'quranWird'];
+            dhikrKeys.forEach(k => {
+                total += 1;
+                if (appState.daily[k]) done += 1;
+            });
+
+            PRAYERS.forEach(p => {
+                total += 1;
+                if (appState.daily.prayers[p]) done += 1;
+            });
+
+            TASBIH_ITEMS.forEach(t => {
+                total += 1;
+                if ((appState.daily.hundreds[t.id] || 0) >= t.target) done += 1;
+            });
+
+            return total > 0 ? Math.round((done / total) * 100) : 0;
+        }
+
+        function syncDateToLedger(dateKey, showMsg = false) {
+            if (!appState.ledger) appState.ledger = { activeTab: 'weekly', records: {} };
+            if (!appState.ledger.records) appState.ledger.records = {};
+
+            const existing = appState.ledger.records[dateKey];
+            if (existing && existing.manualOverride) {
+                if (showMsg) renderLedgerView();
+                return;
+            }
+
+            const ratio = calculateDailyCompletionRatio();
+            const isCompleted = ratio >= 50;
+            appState.ledger.records[dateKey] = {
+                completed: isCompleted,
+                score: ratio,
+                manualOverride: false
+            };
+            saveState();
+            if (showMsg) {
+                renderLedgerView();
+                showToast(`تم تحديث سجل اليوم (${dateKey}) بنسبة ${ratio}%`);
+            }
+        }
+
+        function syncTodayIntoLedger(showMsg = false) {
+            syncDateToLedger(getTodayKey(), showMsg);
+        }
+
+        function toggleLedgerDayStatus(dateKey) {
+            if (!appState.ledger.records) appState.ledger.records = {};
+            const current = appState.ledger.records[dateKey];
+            const nextCompleted = current ? !current.completed : true;
+            appState.ledger.records[dateKey] = {
+                completed: nextCompleted,
+                score: nextCompleted ? 100 : 0,
+                manualOverride: true
+            };
+            saveState();
+            renderLedgerView();
+            showToast(nextCompleted ? `تم تمييز ${dateKey} بالأخضر المضيء` : `تم تمييز ${dateKey} بالأحمر المضيء`);
+        }
+
+        // ================= شاشة البداية والحساب =================
+        function initOnboardingOrApp() {
+            const onboardingEl = document.getElementById('onboardingScreen');
+            const mainAppEl = document.getElementById('mainApp');
+
+            if (!appState.profile || !appState.profile.name) {
+                onboardingEl.classList.remove('hidden');
+                mainAppEl.classList.add('hidden');
+                mainAppEl.classList.remove('flex');
+            } else {
+                onboardingEl.classList.add('hidden');
+                mainAppEl.classList.remove('hidden');
+                mainAppEl.classList.add('flex');
+                renderAll();
+            }
+        }
+
+        document.getElementById('onboardingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('inputName').value.trim();
+            const year = document.getElementById('inputYear').value.trim();
+            const birthday = document.getElementById('inputBirthday').value;
+            const errEl = document.getElementById('onboardingError');
+
+            if (!name || !year || !birthday) {
+                errEl.textContent = 'يرجى إدخال الاسم والسنة الدراسية وتاريخ عيد الميلاد.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            appState.profile = { name, year, birthday };
+            checkDailyReset();
+            saveState();
+            initOnboardingOrApp();
+            showToast(`أهلاً بك يا ${name}، استعن بالله وابدأ!`);
+        });
+
+        // ================= تبديل نمط الشخبطة =================
+        function applyDoodleStyle() {
+            const layer = document.getElementById('creativeDoodleBg');
+            const label = document.getElementById('doodleModeLabel');
+            if (!layer) return;
+            layer.classList.remove('doodle-vivid', 'doodle-off');
+            const mode = appState.doodleStyle || 'calm';
+            if (mode === 'vivid') {
+                layer.classList.add('doodle-vivid');
+                if (label) label.textContent = 'أوضح';
+            } else if (mode === 'off') {
+                layer.classList.add('doodle-off');
+                if (label) label.textContent = 'سادة';
+            } else {
+                if (label) label.textContent = 'هادئة';
+            }
+        }
+
+        function cycleDoodleStyle() {
+            const order = ['calm', 'vivid', 'off'];
+            const currentIdx = order.indexOf(appState.doodleStyle || 'calm');
+            appState.doodleStyle = order[(currentIdx + 1) % order.length];
+            saveState();
+            applyDoodleStyle();
+        }
+
+        // ================= الشريط الجانبي والعد التنازلي للامتحان =================
+        function setSidebarCollapsed(collapsed) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const toggleIcon = document.getElementById('sidebarToggleIcon');
+            if (!sidebar) return;
+
+            if (collapsed) {
+                sidebar.classList.add('collapsed');
+                if (backdrop) backdrop.classList.add('hidden');
+                if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'panel-right-open');
+            } else {
+                sidebar.classList.remove('collapsed');
+                if (window.innerWidth < 1024 && backdrop) {
+                    backdrop.classList.remove('hidden');
+                }
+                if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'panel-right-close');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar) return;
+            const isCurrentlyCollapsed = sidebar.classList.contains('collapsed');
+            setSidebarCollapsed(!isCurrentlyCollapsed);
+        }
+
+        document.getElementById('sidebarToggleBtn').addEventListener('click', toggleSidebar);
+        document.getElementById('closeSidebarBtn').addEventListener('click', () => setSidebarCollapsed(true));
+        document.getElementById('sidebarBackdrop').addEventListener('click', () => setSidebarCollapsed(true));
+
+        function computeExamRemaining(dateStr) {
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const parts = dateStr.split('-');
+            const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            const diffDays = Math.ceil((target - startOfToday) / (1000 * 60 * 60 * 24));
+            if (diffDays <= 0) return { passed: true, diffDays, months: 0, days: 0 };
+            const months = Math.floor(diffDays / 30);
+            const days = diffDays % 30;
+            return { passed: false, diffDays, months, days };
+        }
+
+        function renderExamCountdown() {
+            const box = document.getElementById('sidebarExamContent');
+            if (!box) return;
+
+            if (!appState.exam || !appState.exam.date) {
+                box.innerHTML = `
+                    <p class="text-[11px] text-sky-300/75 leading-relaxed">لم تحدد موعد الامتحان بعد.</p>
+                    <button type="button" onclick="openExamModal()" class="w-full py-2 rounded-xl bg-sky-950/80 hover:bg-sky-900 border border-sky-400/25 text-sky-200 text-xs font-extrabold transition">
+                        إضافة امتحان
+                    </button>
+                `;
+                return;
+            }
+
+            const rem = computeExamRemaining(appState.exam.date);
+            if (rem.passed) {
+                box.innerHTML = `
+                    <p class="text-xs font-extrabold text-sky-200 truncate">${escapeHtml(appState.exam.title)}</p>
+                    <p class="text-sm font-extrabold text-emerald-400">حان موعد الامتحان أو انتهى — بالتوفيق!</p>
+                `;
+                return;
+            }
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-xs font-extrabold text-sky-200/95 truncate">${escapeHtml(appState.exam.title)}</p>
+                    <span class="text-[10px] font-bold text-sky-400/75 shrink-0">${appState.exam.date}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <div class="rounded-xl bg-[#030712] border border-blue-900/60 p-2 text-center">
+                        <span class="exam-midnight-num block text-3xl font-extrabold leading-none">${rem.months}</span>
+                        <span class="text-[11px] font-bold text-sky-300/70 mt-1 block">أشهر</span>
+                    </div>
+                    <div class="rounded-xl bg-[#030712] border border-blue-900/60 p-2 text-center">
+                        <span class="exam-midnight-num block text-3xl font-extrabold leading-none">${rem.days}</span>
+                        <span class="text-[11px] font-bold text-sky-300/70 mt-1 block">أيام</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-center font-bold text-sky-400/80">إجمالي المتبقي: ${rem.diffDays} يوم</p>
+            `;
+        }
+
+        function openExamModal() {
+            const current = appState.exam || { title: 'امتحان نهاية العام', date: '2027-06-15' };
+            openGenericModal('تحديد / تعديل عدّاد الامتحان', [
+                { id: 'examTitle', label: 'اسم الامتحان', type: 'text', value: current.title, placeholder: 'مثال: امتحان الفيزياء أو الثانوية' },
+                { id: 'examDate', label: 'تاريخ الامتحان', type: 'date', value: current.date }
+            ], function (values) {
+                if (!values.examTitle.trim() || !values.examDate) {
+                    showToast('يرجى إدخال اسم الامتحان وتاريخه');
+                    return;
+                }
+                appState.exam = { title: values.examTitle.trim(), date: values.examDate };
+                saveState();
+                renderExamCountdown();
+                showToast('تم تحديث عدّاد الامتحان');
+            });
+        }
+
+        // ================= التنقل بين الغرف / الأقسام =================
+        function switchView(viewName) {
+            const views = ['main', 'ledger', 'account', 'timer', 'quran', 'platforms', 'youtube'];
+            views.forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.toggle('hidden', v !== viewName);
+            });
+
+            document.querySelectorAll('.nav-item-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-view') === viewName);
+            });
+
+            if (viewName === 'ledger') {
+                syncTodayIntoLedger(false);
+                renderLedgerView();
+            } else if (viewName === 'platforms') {
+                renderPlatforms();
+            } else if (viewName === 'youtube') {
+                renderYoutubeCircles();
+            }
+
+            if (window.innerWidth < 1024) {
+                setSidebarCollapsed(true);
+            }
+        }
+
+        document.querySelectorAll('.nav-item-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.getAttribute('data-view');
+                switchView(view);
+            });
+        });
+
+        document.getElementById('topTimerCircleBtn').addEventListener('click', () => switchView('timer'));
+
+        // ================= الساعة الرقمية والتاريخ الميلادي والهجري وتهنئة عيد الميلاد =================
+        function updateClockAndDate() {
+            const now = new Date();
+            const clockEl = document.getElementById('digitalClock');
+            const dateEl = document.getElementById('topDateText');
+            const hijriEl = document.getElementById('topHijriDateText');
+
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString('ar-EG', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            if (hijriEl) {
+                try {
+                    hijriEl.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    }).format(now);
+                } catch (_) {
+                    hijriEl.textContent = '';
+                }
+            }
+
+            checkDailyReset();
+            updateBirthdayBanner(now);
+        }
+
+        function updateBirthdayBanner(nowDate) {
+            const banner = document.getElementById('birthdayBanner');
+            const nameSpan = document.getElementById('birthdayUserName');
+            if (!banner || !appState.profile || !appState.profile.birthday) return;
+
+            const parts = appState.profile.birthday.split('-');
+            if (parts.length === 3) {
+                const bMonth = Number(parts[1]);
+                const bDay = Number(parts[2]);
+                const isBirthdayToday = (nowDate.getMonth() + 1 === bMonth) && (nowDate.getDate() === bDay);
+                if (isBirthdayToday) {
+                    nameSpan.textContent = appState.profile.name;
+                    banner.classList.remove('hidden');
+                } else {
+                    banner.classList.add('hidden');
+                }
+            }
+        }
+
+        // ================= الأذكار والصلوات والتسبيح والاستغفار =================
+        function toggleDailyItem(key) {
+            appState.daily[key] = !appState.daily[key];
+            syncTodayIntoLedger(false);
+            saveState();
+            renderDailySection();
+            updateOverallProgress();
+        }
+
+        function togglePrayer(prayerName) {
+            appState.daily.prayers[prayerName] = !appState.daily.prayers[prayerName];
+            syncTodayIntoLedger(false);
+            saveState();
+            renderDailySection();
+            updateOverallProgress();
+        }
+
+        function incrementTasbih(itemId, step = 1) {
+            const item = TASBIH_ITEMS.find(t => t.id === itemId);
+            const target = item ? item.target : 100;
+            const current = appState.daily.hundreds[itemId] || 0;
+            const next = Math.min(target, current + step);
+            appState.daily.hundreds[itemId] = next;
+            syncTodayIntoLedger(false);
+            saveState();
+            renderDailySection();
+            updateOverallProgress();
+        }
+
+        function resetTasbih(itemId) {
+            appState.daily.hundreds[itemId] = 0;
+            syncTodayIntoLedger(false);
+            saveState();
+            renderDailySection();
+            updateOverallProgress();
+        }
+
+        function renderDailySection() {
+            const setCardState = (cardId, checkId, statusId, isDone, doneText, pendingText) => {
+                const card = document.getElementById(cardId);
+                const check = document.getElementById(checkId);
+                const status = document.getElementById(statusId);
+                if (!card || !check || !status) return;
+                card.classList.toggle('completed-card', isDone);
+                check.className = isDone
+                    ? 'w-7 h-7 rounded-xl bg-emerald-300 border-2 border-emerald-200 flex items-center justify-center text-slate-950 font-extrabold transition shrink-0'
+                    : 'w-7 h-7 rounded-xl border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 font-bold transition shrink-0';
+                check.innerHTML = isDone ? '✓' : '';
+                status.textContent = isDone ? doneText : pendingText;
+            };
+
+            setCardState('cardMorningAdhkar', 'checkMorningAdhkar', 'statusMorningAdhkar', appState.daily.morningAdhkar, 'مكتملة اليوم ✓', '21 ذكراً بالعدّاد');
+            setCardState('cardEveningAdhkar', 'checkEveningAdhkar', 'statusEveningAdhkar', appState.daily.eveningAdhkar, 'مكتملة اليوم ✓', '21 ذكراً بالعدّاد');
+            setCardState('cardAfterPrayerAdhkar', 'checkAfterPrayerAdhkar', 'statusAfterPrayerAdhkar', appState.daily.afterPrayerAdhkar, 'مكتملة اليوم ✓', 'تسبيح وتهليل دبر الصلاة');
+            setCardState('cardSleepAdhkar', 'checkSleepAdhkar', 'statusSleepAdhkar', appState.daily.sleepAdhkar, 'مكتملة اليوم ✓', 'تحصين قبل النوم');
+
+            const qCheck = document.getElementById('checkQuranWird');
+            const qStatus = document.getElementById('statusQuranWird');
+            const qBtn = document.getElementById('btnQuranWird');
+            if (qCheck && qStatus && qBtn) {
+                const done = !!appState.daily.quranWird;
+                qCheck.className = done
+                    ? 'w-6 h-6 rounded-lg bg-emerald-300 border-2 border-emerald-200 flex items-center justify-center text-slate-950 text-xs font-extrabold'
+                    : 'w-6 h-6 rounded-lg border-2 border-emerald-300/70 flex items-center justify-center text-slate-950 text-xs font-extrabold';
+                qCheck.innerHTML = done ? '✓' : '';
+                qStatus.textContent = done ? 'تم الورد ✓' : 'غير مكتمل';
+                qBtn.classList.toggle('ring-2', done);
+                qBtn.classList.toggle('ring-emerald-300/60', done);
+            }
+
+            const prayersContainer = document.getElementById('prayersList');
+            prayersContainer.innerHTML = '';
+            let prayersDoneCount = 0;
+
+            PRAYERS.forEach(prayer => {
+                const isDone = !!appState.daily.prayers[prayer];
+                if (isDone) prayersDoneCount++;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => togglePrayer(prayer);
+                btn.className = isDone
+                    ? 'rounded-2xl bg-emerald-400/25 border border-emerald-300 px-2.5 py-2.5 flex items-center justify-between gap-1.5 text-right transition shadow-sm'
+                    : 'rounded-2xl bg-emerald-950/65 hover:bg-emerald-900/70 border border-emerald-400/25 px-2.5 py-2.5 flex items-center justify-between gap-1.5 text-right transition';
+
+                btn.innerHTML = `
+                    <span class="text-xs font-extrabold text-white truncate">${prayer}</span>
+                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-extrabold shrink-0 ${isDone ? 'bg-emerald-300 text-slate-950' : 'border border-emerald-300/50 text-transparent'}">✓</span>
+                `;
+                prayersContainer.appendChild(btn);
+            });
+
+            document.getElementById('prayersCountBadge').textContent = `${prayersDoneCount} / ${PRAYERS.length}`;
+
+            const tasbihGrid = document.getElementById('tasbihGrid');
+            tasbihGrid.innerHTML = '';
+            let completedTasbihCount = 0;
+
+            TASBIH_ITEMS.forEach(item => {
+                const count = appState.daily.hundreds[item.id] || 0;
+                const done = count >= item.target;
+                if (done) completedTasbihCount++;
+
+                const box = document.createElement('div');
+                box.className = done
+                    ? 'rounded-2xl bg-emerald-400/25 border border-emerald-300 p-2.5 flex flex-col justify-between gap-2'
+                    : 'rounded-2xl bg-emerald-950/70 border border-emerald-400/30 p-2.5 flex flex-col justify-between gap-2';
+
+                box.innerHTML = `
+                    <div class="flex items-start justify-between gap-1.5">
+                        <span class="text-[11px] font-extrabold text-white leading-snug">${item.label}</span>
+                        <span class="text-xs font-extrabold shrink-0 ${done ? 'text-emerald-200' : 'text-amber-300'}">${count}/${item.target}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5">
+                        <button type="button" onclick="incrementTasbih('${item.id}', 1)"
+                            class="flex-1 py-1 rounded-xl bg-emerald-400/25 hover:bg-emerald-400/40 border border-emerald-300/40 text-emerald-100 text-[11px] font-extrabold transition">
+                            +1
+                        </button>
+                        <button type="button" onclick="incrementTasbih('${item.id}', 10)"
+                            class="px-2 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-sky-200 text-[10px] font-extrabold transition">
+                            +10
+                        </button>
+                        <button type="button" onclick="resetTasbih('${item.id}')" title="تصفير"
+                            class="px-2 py-1 rounded-xl bg-slate-900/70 hover:bg-slate-800 text-slate-300 text-[10px] font-bold transition">
+                            ↺
+                        </button>
+                    </div>
+                `;
+                tasbihGrid.appendChild(box);
+            });
+
+            document.getElementById('hundredsCountBadge').textContent = `${completedTasbihCount} / ${TASBIH_ITEMS.length}`;
+        }
+
+        // ================= نافذة قارئ الأذكار التفاعلية =================
+        function getAdhkarListByTab(tab) {
+            if (tab === 'evening') return EVENING_ADHKAR_LIST;
+            if (tab === 'afterPrayer') return AFTER_PRAYER_ADHKAR_LIST;
+            if (tab === 'sleep') return SLEEP_ADHKAR_LIST;
+            return MORNING_ADHKAR_LIST;
+        }
+
+        function getDailyFlagByTab(tab) {
+            if (tab === 'evening') return 'eveningAdhkar';
+            if (tab === 'afterPrayer') return 'afterPrayerAdhkar';
+            if (tab === 'sleep') return 'sleepAdhkar';
+            return 'morningAdhkar';
+        }
+
+        function openAdhkarModal(tab = 'morning') {
+            activeAdhkarTab = tab;
+            const modal = document.getElementById('adhkarModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderAdhkarModal();
+        }
+
+        function closeAdhkarModal() {
+            const modal = document.getElementById('adhkarModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdhkarTab(tab) {
+            activeAdhkarTab = tab;
+            renderAdhkarModal();
+        }
+
+        function renderAdhkarModal() {
+            const tabs = ['morning', 'evening', 'afterPrayer', 'sleep'];
+            const tabBtnIds = {
+                morning: 'tabMorningAdhkar',
+                evening: 'tabEveningAdhkar',
+                afterPrayer: 'tabAfterPrayerAdhkar',
+                sleep: 'tabSleepAdhkar'
+            };
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(tabBtnIds[t]);
+                if (!btn) return;
+                if (t === activeAdhkarTab) {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+                }
+            });
+
+            const list = getAdhkarListByTab(activeAdhkarTab);
+            if (!appState.daily.adhkarProgress[activeAdhkarTab]) {
+                appState.daily.adhkarProgress[activeAdhkarTab] = {};
+            }
+            const progressMap = appState.daily.adhkarProgress[activeAdhkarTab];
+            const container = document.getElementById('adhkarItemsContainer');
+            container.innerHTML = '';
+
+            let finishedItems = 0;
+            list.forEach((item, idx) => {
+                const currentCount = progressMap[item.id] || 0;
+                const isItemDone = currentCount >= item.count;
+                if (isItemDone) finishedItems++;
+
+                const card = document.createElement('div');
+                card.className = isItemDone
+                    ? 'rounded-2xl bg-emerald-950/50 border border-emerald-400/50 p-4 space-y-3 transition'
+                    : 'rounded-2xl bg-slate-900/80 border border-white/10 p-4 space-y-3 transition';
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-emerald-300">${idx + 1}. ${item.title}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isItemDone ? 'bg-emerald-400/20 text-emerald-200' : 'bg-slate-800 text-amber-300'}">
+                            ${currentCount} / ${item.count}
+                        </span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-100">${item.text}</p>
+                    <div class="flex items-center justify-between pt-1">
+                        <button type="button" onclick="incrementAdhkarItem('${item.id}', ${item.count})"
+                            class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${isItemDone ? 'bg-emerald-500/30 text-emerald-200 border border-emerald-400/40' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}">
+                            ${isItemDone ? 'مكتمل ✓ (اضغط لزيادة عدّ)' : 'تسبيح / عدّ (+1)'}
+                        </button>
+                        <button type="button" onclick="resetSingleAdhkarItem('${item.id}')"
+                            class="text-xs text-slate-400 hover:text-slate-200 px-2 py-1">إعادة</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('adhkarModalProgress').textContent = `المنجز: ${finishedItems} من ${list.length}`;
+        }
+
+        function incrementAdhkarItem(itemId, targetCount) {
+            const map = appState.daily.adhkarProgress[activeAdhkarTab];
+            const nextVal = (map[itemId] || 0) + 1;
+            map[itemId] = nextVal;
+
+            const list = getAdhkarListByTab(activeAdhkarTab);
+            const allDone = list.every(it => (map[it.id] || 0) >= it.count);
+            if (allDone) {
+                appState.daily[getDailyFlagByTab(activeAdhkarTab)] = true;
+                syncTodayIntoLedger(false);
+                renderDailySection();
+                updateOverallProgress();
+            }
+
+            saveState();
+            renderAdhkarModal();
+        }
+
+        function resetSingleAdhkarItem(itemId) {
+            appState.daily.adhkarProgress[activeAdhkarTab][itemId] = 0;
+            saveState();
+            renderAdhkarModal();
+        }
+
+        function resetCurrentAdhkarTab() {
+            appState.daily.adhkarProgress[activeAdhkarTab] = {};
+            appState.daily[getDailyFlagByTab(activeAdhkarTab)] = false;
+            syncTodayIntoLedger(false);
+            saveState();
+            renderAdhkarModal();
+            renderDailySection();
+            updateOverallProgress();
+        }
+
+        function markCurrentAdhkarCompleteAndClose() {
+            appState.daily[getDailyFlagByTab(activeAdhkarTab)] = true;
+            syncTodayIntoLedger(false);
+            saveState();
+            renderDailySection();
+            updateOverallProgress();
+            closeAdhkarModal();
+            showToast('تم حفظ إتمام الأذكار بنجاح');
+        }
+
+        // ================= الكامب الدراسي =================
+        function generateDaysBetweenDates(startStr, endStr) {
+            const sParts = startStr.split('-');
+            const eParts = endStr.split('-');
+            const start = new Date(Number(sParts[0]), Number(sParts[1]) - 1, Number(sParts[2]));
+            const end = new Date(Number(eParts[0]), Number(eParts[1]) - 1, Number(eParts[2]));
+            if (isNaN(start.getTime()) || isNaN(end.getTime()) || end < start) return null;
+
+            const diffDays = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+            if (diffDays > 120) return null;
+
+            const days = [];
+            for (let i = 0; i < diffDays; i++) {
+                const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+                const y = cur.getFullYear();
+                const m = String(cur.getMonth() + 1).padStart(2, '0');
+                const d = String(cur.getDate()).padStart(2, '0');
+                days.push(createCampDayFromDate(i, `${y}-${m}-${d}`));
+            }
+            return days;
+        }
+
+        function openCreateCampModal() {
+            const today = getTodayKey();
+            const nextWeekDate = new Date();
+            nextWeekDate.setDate(nextWeekDate.getDate() + 6);
+            const defaultEnd = formatDateKey(nextWeekDate);
+
+            openGenericModal('إنشاء كامب دراسي جديد', [
+                { id: 'campTitle', label: 'اسم الكامب', type: 'text', value: appState.camp ? appState.camp.title : 'كامب المذاكرة المكثف', placeholder: 'مثال: كامب الفيزياء والعربي' },
+                { id: 'campStart', label: 'تاريخ البداية', type: 'date', value: appState.camp ? appState.camp.startDate : today },
+                { id: 'campEnd', label: 'تاريخ النهاية', type: 'date', value: appState.camp ? appState.camp.endDate : defaultEnd }
+            ], function (values) {
+                const title = values.campTitle.trim();
+                const startDate = values.campStart;
+                const endDate = values.campEnd;
+                if (!title || !startDate || !endDate) {
+                    showToast('يرجى إدخال اسم الكامب وتاريخ البداية والنهاية');
+                    return;
+                }
+                const generatedDays = generateDaysBetweenDates(startDate, endDate);
+                if (!generatedDays || generatedDays.length === 0) {
+                    showToast('تأكد أن تاريخ النهاية بعد أو يساوي تاريخ البداية (بحد أقصى 120 يوماً)');
+                    return;
+                }
+                appState.camp = {
+                    title,
+                    startDate,
+                    endDate,
+                    isExpanded: true,
+                    activeDayId: generatedDays[0].id,
+                    days: generatedDays
+                };
+                activeCampDayId = generatedDays[0].id;
+                saveState();
+                renderCamp();
+                updateOverallProgress();
+                showToast(`تم إنشاء "${title}" (${generatedDays.length} أيام)`);
+            });
+        }
+
+        function toggleCampWorkspace(forceState) {
+            if (!appState.camp) return;
+            appState.camp.isExpanded = typeof forceState === 'boolean' ? forceState : !appState.camp.isExpanded;
+            saveState();
+            renderCamp();
+        }
+
+        function confirmDeleteCamp() {
+            if (!appState.camp) return;
+            openGenericModal('تأكيد حذف الكامب', [
+                { id: 'confirmNote', label: `هل أنت متأكد من حذف "${appState.camp.title}" وكل أيامه ومواده؟ (اكتب: حذف للتأكيد)`, type: 'text', value: '', placeholder: 'اكتب حذف' }
+            ], function (values) {
+                if (values.confirmNote.trim() !== 'حذف') {
+                    showToast('لم يتم الحذف — اكتب كلمة "حذف" للتأكيد');
+                    return;
+                }
+                appState.camp = null;
+                activeCampDayId = null;
+                saveState();
+                renderCamp();
+                updateOverallProgress();
+                showToast('تم حذف الكامب الدراسي');
+            });
+        }
+
+        function getActiveCampDay() {
+            if (!appState.camp || !appState.camp.days || appState.camp.days.length === 0) return null;
+            const found = appState.camp.days.find(d => d.id === activeCampDayId) || appState.camp.days.find(d => d.id === appState.camp.activeDayId);
+            return found || appState.camp.days[0];
+        }
+
+        function selectCampDay(dayId) {
+            activeCampDayId = dayId;
+            if (appState.camp) {
+                appState.camp.activeDayId = dayId;
+                saveState();
+            }
+            renderCamp();
+        }
+
+        function toggleSubjectStep(subjectId, stepKey) {
+            const day = getActiveCampDay();
+            if (!day) return;
+            const subjState = day.subjects[subjectId];
+            subjState[stepKey] = !subjState[stepKey];
+            saveState();
+            renderCamp();
+            updateOverallProgress();
+        }
+
+        function updateSubjectNote(subjectId, value) {
+            const day = getActiveCampDay();
+            if (!day) return;
+            day.subjects[subjectId].note = value;
+            saveState();
+        }
+
+        function computeDayCompletion(day) {
+            let totalSteps = 0;
+            let doneSteps = 0;
+            SUBJECTS.forEach(s => {
+                const st = day.subjects[s.id] || {};
+                STEPS.forEach(step => {
+                    totalSteps++;
+                    if (st[step.key]) doneSteps++;
+                });
+            });
+            return totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+        }
+
+        function renderCamp() {
+            const compactCard = document.getElementById('campCompactCard');
+            const emptyState = document.getElementById('campEmptyState');
+            const workspaceBox = document.getElementById('campWorkspaceBox');
+            const toggleBtn = document.getElementById('toggleCampDetailsBtn');
+
+            if (!appState.camp || !appState.camp.days || appState.camp.days.length === 0) {
+                compactCard.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                workspaceBox.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            compactCard.classList.remove('hidden');
+
+            document.getElementById('campTitleDisplay').textContent = appState.camp.title;
+            document.getElementById('campDaysCountBadge').textContent = `${appState.camp.days.length} أيام`;
+            document.getElementById('campDatesDisplay').textContent = `من ${appState.camp.startDate} إلى ${appState.camp.endDate}`;
+
+            let totalAll = 0;
+            let doneAll = 0;
+            appState.camp.days.forEach(d => {
+                SUBJECTS.forEach(s => {
+                    STEPS.forEach(st => {
+                        totalAll++;
+                        if (d.subjects[s.id] && d.subjects[s.id][st.key]) doneAll++;
+                    });
+                });
+            });
+            const campOverallPct = totalAll > 0 ? Math.round((doneAll / totalAll) * 100) : 0;
+            document.getElementById('campOverallDayProgress').textContent = `إنجاز الكامب الكلي: ${campOverallPct}%`;
+
+            const isExpanded = !!appState.camp.isExpanded;
+            toggleBtn.textContent = isExpanded ? 'إخفاء التفاصيل' : 'فتح الكامب';
+            workspaceBox.classList.toggle('hidden', !isExpanded);
+
+            if (!isExpanded) return;
+
+            const currentDay = getActiveCampDay();
+            activeCampDayId = currentDay.id;
+
+            const tabsEl = document.getElementById('campDaysTabs');
+            tabsEl.innerHTML = '';
+
+            appState.camp.days.forEach(day => {
+                const isSelected = day.id === currentDay.id;
+                const pct = computeDayCompletion(day);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectCampDay(day.id);
+                btn.className = isSelected
+                    ? 'px-3.5 py-2 rounded-2xl bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0 shadow-md transition flex flex-col items-start'
+                    : 'px-3.5 py-2 rounded-2xl bg-slate-950/80 hover:bg-slate-800 text-slate-200 border border-white/10 font-bold text-xs shrink-0 transition flex flex-col items-start';
+                btn.innerHTML = `
+                    <span>${day.label} (${day.dateStr.slice(5)})</span>
+                    <span class="text-[10px] ${isSelected ? 'text-slate-900' : 'text-emerald-300'}">${pct}% منجز</span>
+                `;
+                tabsEl.appendChild(btn);
+            });
+
+            const dayPct = computeDayCompletion(currentDay);
+            document.getElementById('campDayProgressText').textContent = `إنجاز ${currentDay.label} (${currentDay.dateStr}): ${dayPct}%`;
+
+            const gridEl = document.getElementById('campSubjectsGrid');
+            gridEl.innerHTML = '';
+
+            SUBJECTS.forEach(subj => {
+                const st = currentDay.subjects[subj.id] || { study: false, solve: false, review: false, note: '' };
+                const card = document.createElement('div');
+                card.className = `rounded-3xl border p-4 sm:p-5 space-y-4 ${subj.cssClass}`;
+
+                let stepsHtml = '';
+                STEPS.forEach(step => {
+                    const checked = !!st[step.key];
+                    stepsHtml += `
+                        <button type="button" onclick="toggleSubjectStep('${subj.id}', '${step.key}')"
+                            class="w-full rounded-xl px-3 py-2.5 flex items-center justify-between text-xs font-extrabold transition ${checked ? 'bg-emerald-400/25 border border-emerald-300 text-white' : 'bg-slate-950/65 hover:bg-slate-900/80 border border-white/10 text-slate-200'}">
+                            <span>${step.label}</span>
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-extrabold ${checked ? 'bg-emerald-300 text-slate-950' : 'border border-slate-500 text-transparent'}">✓</span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-extrabold text-white">${subj.name}</h3>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${subj.badgeClass}">${currentDay.label}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${stepsHtml}
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">ملاحظات المادة</label>
+                        <textarea rows="2" placeholder="اكتب ملاحظاتك أو الواجبات أو الأسئلة المهمة هنا..."
+                            oninput="updateSubjectNote('${subj.id}', this.value)"
+                            class="w-full rounded-xl bg-slate-950/75 border border-white/15 focus:border-amber-300 focus:outline-none p-2.5 text-xs text-white placeholder-slate-500 resize-none">${escapeHtml(st.note || '')}</textarea>
+                    </div>
+                `;
+                gridEl.appendChild(card);
+            });
+        }
+
+        // ================= غرفة السجل (أسبوعي / شهري / سنوي بالأخضر والأحمر المضيئ) =================
+        function switchLedgerTab(tab) {
+            if (!appState.ledger) appState.ledger = { activeTab: 'weekly', records: {} };
+            appState.ledger.activeTab = tab;
+            saveState();
+            renderLedgerView();
+        }
+
+        function renderLedgerView() {
+            const activeTab = (appState.ledger && appState.ledger.activeTab) || 'weekly';
+            const records = (appState.ledger && appState.ledger.records) || {};
+
+            const tabMap = {
+                weekly: 'ledgerTabWeekly',
+                monthly: 'ledgerTabMonthly',
+                yearly: 'ledgerTabYearly'
+            };
+            Object.keys(tabMap).forEach(k => {
+                const btn = document.getElementById(tabMap[k]);
+                if (!btn) return;
+                if (k === activeTab) {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 transition shadow';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
+                }
+            });
+
+            const today = new Date();
+            const statsBar = document.getElementById('ledgerStatsBar');
+            const contentArea = document.getElementById('ledgerContentArea');
+            statsBar.innerHTML = '';
+            contentArea.innerHTML = '';
+
+            if (activeTab === 'weekly') {
+                // آخر 7 أيام شاملة اليوم
+                const weekDays = [];
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+                    const key = formatDateKey(d);
+                    const rec = records[key] || { completed: false, score: 0 };
+                    weekDays.push({
+                        key,
+                        dayName: d.toLocaleDateString('ar-EG', { weekday: 'long' }),
+                        shortDate: `${d.getMonth() + 1}/${d.getDate()}`,
+                        completed: !!rec.completed,
+                        score: rec.score || 0
+                    });
+                }
+
+                const greenCount = weekDays.filter(x => x.completed).length;
+                const redCount = weekDays.length - greenCount;
+                const pct = Math.round((greenCount / weekDays.length) * 100);
+
+                statsBar.innerHTML = `
+                    <div class="rounded-2xl bg-emerald-950/45 border border-emerald-400/30 p-4">
+                        <p class="text-xs text-emerald-200/80">أيام منجزة (أخضر)</p>
+                        <p class="text-2xl font-extrabold text-emerald-300 mt-1">${greenCount} / 7</p>
+                    </div>
+                    <div class="rounded-2xl bg-rose-950/45 border border-rose-400/30 p-4">
+                        <p class="text-xs text-rose-200/80">أيام غير مكتملة (أحمر)</p>
+                        <p class="text-2xl font-extrabold text-rose-300 mt-1">${redCount} / 7</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-4">
+                        <p class="text-xs text-slate-400">نسبة الالتزام الأسبوعي</p>
+                        <p class="text-2xl font-extrabold text-white mt-1">${pct}%</p>
+                    </div>
+                `;
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3';
+
+                weekDays.forEach(item => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.onclick = () => toggleLedgerDayStatus(item.key);
+                    card.title = 'اضغط لتبديل الحالة بين أخضر وأحمر';
+                    card.className = `rounded-3xl p-4 flex flex-col items-center justify-between gap-3 transition transform hover:-translate-y-1 ${item.completed ? 'bg-emerald-950/55 border border-emerald-400/50' : 'bg-rose-950/55 border border-rose-400/50'}`;
+                    card.innerHTML = `
+                        <span class="text-xs font-extrabold text-white">${item.dayName}</span>
+                        <span class="w-11 h-11 rounded-full flex items-center justify-center text-base font-extrabold ${item.completed ? 'ledger-green' : 'ledger-red'}">
+                            ${item.completed ? '✓' : '✕'}
+                        </span>
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-slate-200">${item.shortDate}</p>
+                            <p class="text-[10px] font-bold ${item.completed ? 'text-emerald-300' : 'text-rose-300'}">${item.score}%</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                contentArea.appendChild(grid);
+            } else if (activeTab === 'monthly') {
+                const year = today.getFullYear();
+                const month = today.getMonth();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const monthName = today.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' });
+
+                let greenCount = 0;
+                let redCount = 0;
+                const monthDays = [];
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const d = new Date(year, month, day);
+                    const key = formatDateKey(d);
+                    const isFuture = d > new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                    const rec = records[key];
+                    const isCompleted = rec ? !!rec.completed : false;
+                    if (!isFuture) {
+                        if (isCompleted) greenCount++;
+                        else redCount++;
+                    }
+                    monthDays.push({ day, key, isCompleted, isFuture, score: rec ? rec.score : 0 });
+                }
+
+                const evaluatedCount = Math.max(1, greenCount + redCount);
+                const pct = Math.round((greenCount / evaluatedCount) * 100);
+
+                statsBar.innerHTML = `
+                    <div class="rounded-2xl bg-emerald-950/45 border border-emerald-400/30 p-4">
+                        <p class="text-xs text-emerald-200/80">أيام منجزة في ${monthName}</p>
+                        <p class="text-2xl font-extrabold text-emerald-300 mt-1">${greenCount} يوم</p>
+                    </div>
+                    <div class="rounded-2xl bg-rose-950/45 border border-rose-400/30 p-4">
+                        <p class="text-xs text-rose-200/80">أيام غير مكتملة في ${monthName}</p>
+                        <p class="text-2xl font-extrabold text-rose-300 mt-1">${redCount} يوم</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-4">
+                        <p class="text-xs text-slate-400">نسبة الالتزام الشهري</p>
+                        <p class="text-2xl font-extrabold text-white mt-1">${pct}%</p>
+                    </div>
+                `;
+
+                const box = document.createElement('div');
+                box.className = 'rounded-3xl bg-slate-950/70 border border-white/10 p-4 sm:p-5 space-y-3';
+                box.innerHTML = `<h3 class="text-sm font-extrabold text-white">خريطة شهر ${monthName} (اضغط على أي يوم لتبديل الأخضر/الأحمر)</h3>`;
+
+                const cellsGrid = document.createElement('div');
+                cellsGrid.className = 'grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-2.5';
+
+                monthDays.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => toggleLedgerDayStatus(item.key);
+                    const stateClass = item.isFuture
+                        ? 'bg-slate-900 border border-slate-700 text-slate-400'
+                        : (item.isCompleted ? 'ledger-green' : 'ledger-red');
+                    btn.className = `h-12 rounded-2xl flex flex-col items-center justify-center font-extrabold text-xs transition transform hover:scale-105 ${stateClass}`;
+                    btn.innerHTML = `
+                        <span>${item.day}</span>
+                        <span class="text-[9px] opacity-90">${item.isFuture ? 'قادم' : (item.isCompleted ? 'منجز' : 'ناقص')}</span>
+                    `;
+                    cellsGrid.appendChild(btn);
+                });
+
+                box.appendChild(cellsGrid);
+                contentArea.appendChild(box);
+            } else {
+                // السجل السنوي: 12 شهراً وكل شهر يضم أيامه بالأخضر والأحمر المضيئ
+                const year = today.getFullYear();
+                let totalGreen = 0;
+                let totalRed = 0;
+
+                const monthsWrap = document.createElement('div');
+                monthsWrap.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
+
+                for (let m = 0; m < 12; m++) {
+                    const mDate = new Date(year, m, 1);
+                    const mName = mDate.toLocaleDateString('ar-EG', { month: 'long' });
+                    const dCount = new Date(year, m + 1, 0).getDate();
+
+                    let mGreen = 0;
+                    let mRed = 0;
+                    let dotsHtml = '';
+
+                    for (let day = 1; day <= dCount; day++) {
+                        const cellDate = new Date(year, m, day);
+                        const key = formatDateKey(cellDate);
+                        const isFuture = cellDate > new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                        const rec = records[key];
+                        const done = rec ? !!rec.completed : false;
+
+                        if (!isFuture) {
+                            if (done) { mGreen++; totalGreen++; }
+                            else { mRed++; totalRed++; }
+                        }
+
+                        const dotStyle = isFuture
+                            ? 'bg-slate-800 border border-slate-700 text-slate-500'
+                            : (done ? 'ledger-green' : 'ledger-red');
+
+                        dotsHtml += `
+                            <button type="button" onclick="toggleLedgerDayStatus('${key}')" title="${key}"
+                                class="w-6 h-6 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition transform hover:scale-110 ${dotStyle}">
+                                ${day}
+                            </button>
+                        `;
+                    }
+
+                    const mCard = document.createElement('div');
+                    mCard.className = 'rounded-2xl bg-slate-950/75 border border-white/10 p-4 space-y-2.5';
+                    mCard.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm font-extrabold text-white">${mName} ${year}</h4>
+                            <span class="text-[11px] font-bold">
+                                <span class="text-emerald-300">${mGreen} أخضر</span> • <span class="text-rose-300">${mRed} أحمر</span>
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${dotsHtml}
+                        </div>
+                    `;
+                    monthsWrap.appendChild(mCard);
+                }
+
+                const evalTotal = Math.max(1, totalGreen + totalRed);
+                const yearPct = Math.round((totalGreen / evalTotal) * 100);
+
+                statsBar.innerHTML = `
+                    <div class="rounded-2xl bg-emerald-950/45 border border-emerald-400/30 p-4">
+                        <p class="text-xs text-emerald-200/80">إجمالي الأيام المنجزة في ${year}</p>
+                        <p class="text-2xl font-extrabold text-emerald-300 mt-1">${totalGreen} يوم</p>
+                    </div>
+                    <div class="rounded-2xl bg-rose-950/45 border border-rose-400/30 p-4">
+                        <p class="text-xs text-rose-200/80">إجمالي الأيام غير المكتملة في ${year}</p>
+                        <p class="text-2xl font-extrabold text-rose-300 mt-1">${totalRed} يوم</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-4">
+                        <p class="text-xs text-slate-400">نسبة الالتزام السنوي</p>
+                        <p class="text-2xl font-extrabold text-white mt-1">${yearPct}%</p>
+                    </div>
+                `;
+
+                contentArea.appendChild(monthsWrap);
+            }
+        }
+
+        // ================= مؤشر الإنجاز الكلي =================
+        function updateOverallProgress() {
+            let totalUnits = 0;
+            let completedUnits = 0;
+
+            const dhikrKeys = ['morningAdhkar', 'eveningAdhkar', 'afterPrayerAdhkar', 'sleepAdhkar', 'quranWird'];
+            dhikrKeys.forEach(k => {
+                totalUnits += 1;
+                if (appState.daily[k]) completedUnits += 1;
+            });
+
+            PRAYERS.forEach(p => {
+                totalUnits += 1;
+                if (appState.daily.prayers[p]) completedUnits += 1;
+            });
+
+            TASBIH_ITEMS.forEach(t => {
+                totalUnits += 1;
+                if ((appState.daily.hundreds[t.id] || 0) >= t.target) completedUnits += 1;
+            });
+
+            if (appState.camp && Array.isArray(appState.camp.days)) {
+                appState.camp.days.forEach(day => {
+                    SUBJECTS.forEach(subj => {
+                        STEPS.forEach(step => {
+                            totalUnits += 1;
+                            if (day.subjects[subj.id] && day.subjects[subj.id][step.key]) {
+                                completedUnits += 1;
+                            }
+                        });
+                    });
+                });
+            }
+
+            const pct = totalUnits > 0 ? Math.round((completedUnits / totalUnits) * 100) : 0;
+            const textEl = document.getElementById('overallProgressText');
+            const barEl = document.getElementById('overallProgressBar');
+            if (textEl) textEl.textContent = pct + '%';
+            if (barEl) barEl.style.width = pct + '%';
+        }
+
+        // ================= التايمر =================
+        function formatSeconds(sec) {
+            const safe = Math.max(0, Number(sec) || 0);
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function renderTimerDisplays() {
+            const formatted = formatSeconds(appState.timer.remainingSeconds);
+            const bigEl = document.getElementById('bigTimerDisplay');
+            const circleEl = document.getElementById('circleTimerDisplay');
+            const circleLabel = document.getElementById('circleTimerLabel');
+            const statusEl = document.getElementById('timerStatusText');
+            const startBtn = document.getElementById('startPauseTimerBtn');
+
+            if (bigEl) bigEl.textContent = formatted;
+            if (circleEl) circleEl.textContent = formatted;
+
+            if (appState.timer.isRunning) {
+                if (circleLabel) circleLabel.textContent = 'جارية';
+                if (statusEl) statusEl.textContent = 'الجلسة قيد التشغيل...';
+                if (startBtn) startBtn.textContent = 'إيقاف مؤقت';
+            } else if (appState.timer.completedWaitingManual) {
+                if (circleLabel) circleLabel.textContent = 'انتهت';
+                if (statusEl) statusEl.textContent = 'انتهى الوقت — اضغط لبدء الجولة التالية';
+                if (startBtn) startBtn.textContent = 'ابدأ الجولة التالية';
+            } else {
+                if (circleLabel) circleLabel.textContent = 'تايمر';
+                if (statusEl) statusEl.textContent = 'جاهز للبدء';
+                if (startBtn) startBtn.textContent = 'ابدأ الجولة';
+            }
+        }
+
+        function playGentleChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 1.1);
+            } catch (_) {}
+        }
+
+        function startTimerLoop() {
+            stopTimerLoop();
+            timerIntervalId = setInterval(() => {
+                if (!appState.timer.isRunning) return;
+                if (appState.timer.remainingSeconds > 1) {
+                    appState.timer.remainingSeconds -= 1;
+                    saveState();
+                    renderTimerDisplays();
+                } else {
+                    appState.timer.remainingSeconds = 0;
+                    appState.timer.isRunning = false;
+                    appState.timer.completedWaitingManual = true;
+                    stopTimerLoop();
+                    saveState();
+                    renderTimerDisplays();
+                    playGentleChime();
+                    showToast('انتهت مدة الجولة! تم الإيقاف تلقائياً حتى تبدأ الجولة التالية.');
+                }
+            }, 1000);
+        }
+
+        function stopTimerLoop() {
+            if (timerIntervalId) {
+                clearInterval(timerIntervalId);
+                timerIntervalId = null;
+            }
+        }
+
+        function toggleTimerStartPause() {
+            if (appState.timer.isRunning) {
+                appState.timer.isRunning = false;
+                stopTimerLoop();
+                saveState();
+                renderTimerDisplays();
+            } else {
+                if (appState.timer.remainingSeconds <= 0 || appState.timer.completedWaitingManual) {
+                    appState.timer.remainingSeconds = appState.timer.configuredSeconds;
+                    appState.timer.completedWaitingManual = false;
+                }
+                appState.timer.isRunning = true;
+                saveState();
+                renderTimerDisplays();
+                startTimerLoop();
+            }
+        }
+
+        function resetTimerToConfigured() {
+            appState.timer.isRunning = false;
+            appState.timer.completedWaitingManual = false;
+            appState.timer.remainingSeconds = appState.timer.configuredSeconds;
+            stopTimerLoop();
+            saveState();
+            renderTimerDisplays();
+        }
+
+        function setTimerMinutes(mins) {
+            const cleanMins = Math.max(1, Math.min(180, Number(mins) || 25));
+            appState.timer.isRunning = false;
+            appState.timer.completedWaitingManual = false;
+            appState.timer.configuredSeconds = cleanMins * 60;
+            appState.timer.remainingSeconds = cleanMins * 60;
+            stopTimerLoop();
+            saveState();
+            renderTimerDisplays();
+            showToast(`تم ضبط التايمر على ${cleanMins} دقيقة`);
+        }
+
+        function applyCustomMinutes() {
+            const input = document.getElementById('customMinutesInput');
+            const val = Number(input.value);
+            if (!val || val < 1 || val > 180) {
+                showToast('أدخل رقماً صحيحاً للدقائق بين 1 و 180');
+                return;
+            }
+            setTimerMinutes(val);
+            input.value = '';
+        }
+
+        // ================= حسابي الشخصي =================
+        function renderAccountSection() {
+            if (!appState.profile) return;
+            document.getElementById('accNameText').textContent = appState.profile.name;
+            document.getElementById('accYearText').textContent = appState.profile.year;
+            document.getElementById('accBirthdayText').textContent = appState.profile.birthday;
+
+            const parts = appState.profile.birthday.split('-');
+            if (parts.length === 3) {
+                const now = new Date();
+                const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const bMonth = Number(parts[1]) - 1;
+                const bDay = Number(parts[2]);
+                let nextBday = new Date(now.getFullYear(), bMonth, bDay);
+                if (nextBday < startToday) {
+                    nextBday = new Date(now.getFullYear() + 1, bMonth, bDay);
+                }
+                const diffDays = Math.ceil((nextBday - startToday) / (1000 * 60 * 60 * 24));
+                document.getElementById('birthdayCountdownText').textContent =
+                    diffDays === 0 ? 'اليوم هو عيد ميلادك! كل عام وأنت بخير 🎉' : `متبقي ${diffDays} يوم على عيد ميلادك القادم`;
+            }
+        }
+
+        function toggleProfileEdit(show) {
+            const form = document.getElementById('profileEditForm');
+            if (!form || !appState.profile) return;
+            if (show) {
+                document.getElementById('editNameInput').value = appState.profile.name;
+                document.getElementById('editYearInput').value = appState.profile.year;
+                document.getElementById('editBirthdayInput').value = appState.profile.birthday;
+                form.classList.remove('hidden');
+            } else {
+                form.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('profileEditForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('editNameInput').value.trim();
+            const year = document.getElementById('editYearInput').value.trim();
+            const birthday = document.getElementById('editBirthdayInput').value;
+            if (!name || !year || !birthday) return;
+
+            appState.profile = { name, year, birthday };
+            saveState();
+            toggleProfileEdit(false);
+            renderAll();
+            showToast('تم تحديث بيانات حسابك بنجاح');
+        });
+
+        // ================= ركن القرآن وأمجد سمير =================
+        function openPdfPreview(url, title) {
+            const box = document.getElementById('pdfViewerBox');
+            document.getElementById('pdfViewerTitle').textContent = title;
+            document.getElementById('pdfIframe').src = url;
+            box.classList.remove('hidden');
+        }
+
+        function closePdfPreview() {
+            document.getElementById('pdfViewerBox').classList.add('hidden');
+            document.getElementById('pdfIframe').src = '';
+        }
+
+        function addCustomResource(section) {
+            openGenericModal('إضافة ملف أو رابط لركن القرآن', [
+                { id: 'resTitle', label: 'العنوان', type: 'text', value: '', placeholder: 'مثال: تفسير جزء عم أو ملف حفظ' },
+                { id: 'resUrl', label: 'الرابط (PDF أو موقع أو يوتيوب)', type: 'url', value: '', placeholder: 'https://...' }
+            ], function (values) {
+                if (!values.resTitle.trim() || !values.resUrl.trim()) {
+                    showToast('أدخل العنوان والرابط');
+                    return;
+                }
+                appState.quranResources.push({
+                    id: 'qr_' + Date.now(),
+                    title: values.resTitle.trim(),
+                    url: normalizeUrl(values.resUrl)
+                });
+                saveState();
+                renderQuranResources();
+                showToast('تمت إضافة الرابط بنجاح');
+            });
+        }
+
+        function deleteQuranResource(id) {
+            appState.quranResources = appState.quranResources.filter(r => r.id !== id);
+            saveState();
+            renderQuranResources();
+        }
+
+        function renderQuranResources() {
+            const container = document.getElementById('customQuranLinks');
+            if (!container) return;
+            container.innerHTML = '';
+            appState.quranResources.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-slate-950/75 border border-white/10 p-3.5 flex items-center justify-between gap-2';
+                card.innerHTML = `
+                    <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-teal-300 hover:underline truncate">${escapeHtml(item.title)}</a>
+                    <button type="button" onclick="deleteQuranResource('${item.id}')" class="text-xs text-rose-400 hover:text-rose-300 shrink-0">حذف</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ================= غرفة منصاتي التعليمية (إضافة + تعديل + حذف + فتح) =================
+        function openAddPlatformModal() {
+            openGenericModal('إضافة منصة تعليمية جديدة', [
+                { id: 'platName', label: 'اسم المنصة', type: 'text', value: '', placeholder: 'مثال: منصة أستاذ الفيزياء' },
+                { id: 'platUrl', label: 'رابط المنصة', type: 'url', value: '', placeholder: 'https://...' },
+                { id: 'platDesc', label: 'وصف مختصر', type: 'text', value: '', placeholder: 'مثال: محاضرات وحل امتحانات شاملة' }
+            ], function (values) {
+                if (!values.platName.trim() || !values.platUrl.trim()) {
+                    showToast('يرجى إدخال اسم المنصة ورابطها');
+                    return;
+                }
+                appState.platforms.push({
+                    id: 'p_' + Date.now(),
+                    name: values.platName.trim(),
+                    url: normalizeUrl(values.platUrl),
+                    desc: values.platDesc.trim() || 'منصة دراسية للمذاكرة والمتابعة'
+                });
+                saveState();
+                renderPlatforms();
+                showToast('تمت إضافة المنصة التعليمية');
+            });
+        }
+
+        function openEditPlatformModal(id) {
+            const plat = appState.platforms.find(p => p.id === id);
+            if (!plat) return;
+            openGenericModal('تعديل بيانات المنصة التعليمية', [
+                { id: 'platName', label: 'اسم المنصة', type: 'text', value: plat.name },
+                { id: 'platUrl', label: 'رابط المنصة', type: 'url', value: plat.url },
+                { id: 'platDesc', label: 'وصف مختصر', type: 'text', value: plat.desc || '' }
+            ], function (values) {
+                if (!values.platName.trim() || !values.platUrl.trim()) {
+                    showToast('يرجى إدخال اسم المنصة ورابطها');
+                    return;
+                }
+                plat.name = values.platName.trim();
+                plat.url = normalizeUrl(values.platUrl);
+                plat.desc = values.platDesc.trim() || 'منصة دراسية للمذاكرة والمتابعة';
+                saveState();
+                renderPlatforms();
+                showToast('تم تحديث بيانات المنصة');
+            });
+        }
+
+        function deletePlatformItem(id) {
+            appState.platforms = appState.platforms.filter(p => p.id !== id);
+            saveState();
+            renderPlatforms();
+            showToast('تم حذف المنصة');
+        }
+
+        function renderPlatforms() {
+            const grid = document.getElementById('platformsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (!appState.platforms || appState.platforms.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full rounded-2xl bg-slate-950/60 border border-dashed border-purple-400/25 p-8 text-center space-y-2">
+                        <p class="text-sm font-extrabold text-purple-200">لا توجد منصات مضافة حالياً</p>
+                        <p class="text-xs text-slate-400">اضغط على «إضافة منصة جديدة» لإضافة منصاتك الدراسية</p>
+                    </div>
+                `;
+                return;
+            }
+
+            appState.platforms.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = 'rounded-3xl bg-gradient-to-br from-purple-950/45 via-slate-950/85 to-slate-950/90 border border-purple-400/30 hover:border-purple-300/60 p-5 flex flex-col justify-between gap-4 transition shadow-lg';
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">منصة #${idx + 1}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="openEditPlatformModal('${p.id}')" title="تعديل" class="p-1.5 rounded-lg bg-slate-800/90 hover:bg-sky-500/25 text-sky-300 transition">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="deletePlatformItem('${p.id}')" title="حذف" class="p-1.5 rounded-lg bg-slate-800/90 hover:bg-rose-500/25 text-rose-300 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white">${escapeHtml(p.name)}</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(p.desc || '')}</p>
+                        <p class="text-[11px] text-purple-300/75 truncate" dir="ltr">${escapeHtml(p.url)}</p>
+                    </div>
+                    <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"
+                        class="w-full py-2.5 rounded-2xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-300/45 text-purple-100 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                        <span>دخول المنصة</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // ================= غرفة قنوات يوتيوب (الدوائر) =================
+        function openAddChannelModal() {
+            openGenericModal('إضافة قناة يوتيوب دائرية', [
+                { id: 'chName', label: 'اسم القناة', type: 'text', value: '', placeholder: 'مثال: قناة شرح العلوم' },
+                { id: 'chUrl', label: 'رابط القناة على يوتيوب', type: 'url', value: '', placeholder: 'https://www.youtube.com/...' }
+            ], function (values) {
+                if (!values.chName.trim() || !values.chUrl.trim()) {
+                    showToast('يرجى إدخال اسم القناة ورابطها');
+                    return;
+                }
+                const accents = [
+                    'from-rose-600 to-red-800',
+                    'from-amber-500 to-orange-700',
+                    'from-purple-600 to-indigo-800',
+                    'from-emerald-600 to-teal-800',
+                    'from-sky-600 to-blue-800'
+                ];
+                const randomAccent = accents[appState.youtubeChannels.length % accents.length];
+                appState.youtubeChannels.push({
+                    id: 'yt_' + Date.now(),
+                    name: values.chName.trim(),
+                    url: normalizeUrl(values.chUrl),
+                    accent: randomAccent
+                });
+                saveState();
+                renderYoutubeCircles();
+                showToast('تمت إضافة القناة الدائرية');
+            });
+        }
+
+        function openEditChannelModal(id) {
+            const ch = appState.youtubeChannels.find(c => c.id === id);
+            if (!ch) return;
+            openGenericModal('تعديل قناة يوتيوب', [
+                { id: 'chName', label: 'اسم القناة', type: 'text', value: ch.name },
+                { id: 'chUrl', label: 'رابط القناة على يوتيوب', type: 'url', value: ch.url }
+            ], function (values) {
+                if (!values.chName.trim() || !values.chUrl.trim()) {
+                    showToast('يرجى إدخال اسم القناة ورابطها');
+                    return;
+                }
+                ch.name = values.chName.trim();
+                ch.url = normalizeUrl(values.chUrl);
+                saveState();
+                renderYoutubeCircles();
+                showToast('تم تحديث بيانات القناة');
+            });
+        }
+
+        function deleteChannel(id) {
+            appState.youtubeChannels = appState.youtubeChannels.filter(c => c.id !== id);
+            saveState();
+            renderYoutubeCircles();
+            showToast('تم حذف القناة');
+        }
+
+        function renderYoutubeCircles() {
+            const container = document.getElementById('youtubeCirclesContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!appState.youtubeChannels || appState.youtubeChannels.length === 0) {
+                container.innerHTML = `
+                    <div class="w-full rounded-2xl bg-slate-950/60 border border-dashed border-rose-400/25 p-8 text-center space-y-2">
+                        <p class="text-sm font-extrabold text-rose-200">لا توجد قنوات يوتيوب حالياً</p>
+                        <p class="text-xs text-slate-400">اضغط على «إضافة قناة دائرية» لإضافة قنواتك المفضلة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            appState.youtubeChannels.forEach(ch => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-col items-center gap-2.5 w-32';
+                const accent = ch.accent || 'from-rose-600 to-red-800';
+
+                wrapper.innerHTML = `
+                    <a href="${escapeHtml(ch.url)}" target="_blank" rel="noopener noreferrer" title="افتح ${escapeHtml(ch.name)}"
+                        class="yt-circle w-28 h-28 rounded-full bg-gradient-to-br ${accent} border-2 border-white/25 flex flex-col items-center justify-center p-3 text-center shadow-xl">
+                        <i data-lucide="play-circle" class="w-8 h-8 text-white mb-1"></i>
+                        <span class="text-xs font-extrabold text-white line-clamp-2 leading-tight">${escapeHtml(ch.name)}</span>
+                    </a>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openEditChannelModal('${ch.id}')" class="text-[11px] font-bold text-sky-300 hover:underline">تعديل</button>
+                        <span class="text-slate-600">|</span>
+                        <button type="button" onclick="deleteChannel('${ch.id}')" class="text-[11px] font-bold text-rose-400 hover:underline">حذف</button>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            });
+            lucide.createIcons();
+        }
+
+        // ================= نافذة الحوار العامة =================
+        function openGenericModal(title, fields, onSubmit) {
+            currentModalSubmitHandler = onSubmit;
+            document.getElementById('genericModalTitle').textContent = title;
+            const fieldsBox = document.getElementById('genericModalFields');
+            fieldsBox.innerHTML = '';
+
+            fields.forEach(f => {
+                const wrap = document.createElement('div');
+                wrap.innerHTML = `
+                    <label for="${f.id}" class="block text-xs font-bold text-slate-300 mb-1">${f.label}</label>
+                    <input type="${f.type || 'text'}" id="${f.id}" value="${escapeHtml(f.value || '')}" placeholder="${escapeHtml(f.placeholder || '')}"
+                        class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none px-3.5 py-2.5 text-sm text-white">
+                `;
+                fieldsBox.appendChild(wrap);
+            });
+
+            const modal = document.getElementById('genericModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGenericModal() {
+            const modal = document.getElementById('genericModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentModalSubmitHandler = null;
+        }
+
+        document.getElementById('genericModalForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!currentModalSubmitHandler) return;
+            const values = {};
+            document.querySelectorAll('#genericModalFields input').forEach(inp => {
+                values[inp.id] = inp.value;
+            });
+            const handler = currentModalSubmitHandler;
+            closeGenericModal();
+            handler(values);
+        });
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        // ================= العرض الشامل والتهيئة =================
+        function renderAll() {
+            if (!appState.profile) return;
+            document.getElementById('headerUserName').textContent = appState.profile.name;
+            document.getElementById('sidebarYearTag').textContent = appState.profile.year;
+            document.getElementById('headerQuote').textContent = QUOTES[quoteIndex % QUOTES.length];
+
+            applyDoodleStyle();
+            renderExamCountdown();
+            renderDailySection();
+            renderCamp();
+            renderAccountSection();
+            renderQuranResources();
+            renderPlatforms();
+            renderYoutubeCircles();
+            updateOverallProgress();
+            renderTimerDisplays();
+            lucide.createIcons();
+        }
+
+        setInterval(() => {
+            quoteIndex = (quoteIndex + 1) % QUOTES.length;
+            const quoteEl = document.getElementById('headerQuote');
+            if (quoteEl) quoteEl.textContent = QUOTES[quoteIndex];
+        }, 12000);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkDailyReset();
+            updateClockAndDate();
+            setInterval(updateClockAndDate, 1000);
+
+            if (appState.timer && appState.timer.isRunning) {
+                startTimerLoop();
+            }
+
+            initOnboardingOrApp();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
